@@ -3,937 +3,1716 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Oman Education Story | History, Boards, and an AIM-Style Innovation Mission</title>
+    <title>Ru'ya 2040 Future Makers Mission | OctaKidz x Oman Government Presentation</title>
     <meta
       name="description"
-      content="A responsive, single-file storytelling page about Oman's education system, its historical growth, boards, governance model, and a proposed AIM-style innovation mission."
+      content="A presentation-style ministry proposal for Ru'ya 2040 Future Makers Mission, showing how OctaKidz can help Oman build a national capability engine across schools, teachers, parents, and governorates."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&amp;family=Sora:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Noto+Naskh+Arabic:wght@500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              ink: "#10202b",
-              tide: "#1a5e63",
-              ember: "#c86f40",
-              sand: "#efe2cf",
-              dune: "#dbc3a0",
-              moss: "#6f7d52",
-              paper: "#fbf8f2",
-              slatewarm: "#6a6f73",
+              night: "#08111d",
+              carbon: "#101d2f",
+              pearl: "#faf4ea",
+              sand: "#eadcc8",
+              dune: "#ceb28f",
+              burgundy: "#a61f2e",
+              ruby: "#d2434d",
+              emerald: "#0c6b5d",
+              mint: "#9fd7cd",
+              gold: "#d1ab62",
+              mist: "#d7e2ea",
             },
             fontFamily: {
-              sans: ["Sora", "sans-serif"],
-              display: ["Newsreader", "serif"],
+              sans: ["Manrope", "sans-serif"],
+              display: ["Cormorant Garamond", "serif"],
+              arabic: ["Noto Naskh Arabic", "serif"],
             },
             boxShadow: {
-              editorial: "0 22px 70px rgba(16, 32, 43, 0.12)",
+              deck: "0 30px 100px rgba(0, 0, 0, 0.28)",
             },
           },
         },
       };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <style>
+      :root {
+        color-scheme: dark;
+      }
+
       html {
         scroll-behavior: smooth;
       }
 
       body {
+        margin: 0;
+        overflow-x: hidden;
         background:
-          radial-gradient(circle at top left, rgba(200, 111, 64, 0.08), transparent 28%),
-          radial-gradient(circle at 85% 10%, rgba(26, 94, 99, 0.1), transparent 22%),
-          linear-gradient(180deg, #f8f3ea 0%, #f6f0e5 38%, #fffdfa 100%);
+          radial-gradient(circle at top left, rgba(210, 67, 77, 0.16), transparent 20%),
+          radial-gradient(circle at 85% 18%, rgba(12, 107, 93, 0.18), transparent 20%),
+          linear-gradient(135deg, #07111f 0%, #091727 48%, #0b1f21 100%);
+        color: #faf4ea;
       }
 
-      .grid-overlay {
+      body.deck-mode {
+        overflow: hidden;
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.2;
         background-image:
-          linear-gradient(rgba(16, 32, 43, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(16, 32, 43, 0.035) 1px, transparent 1px);
-        background-size: 38px 38px;
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+          radial-gradient(rgba(255, 255, 255, 0.05) 0.7px, transparent 0.7px),
+          radial-gradient(rgba(210, 67, 77, 0.04) 0.6px, transparent 0.6px);
+        background-size: 24px 24px, 28px 28px;
+        background-position: 0 0, 12px 16px;
       }
 
-      .grain-overlay {
-        background-image:
-          radial-gradient(rgba(16, 32, 43, 0.045) 0.6px, transparent 0.6px),
-          radial-gradient(rgba(200, 111, 64, 0.035) 0.5px, transparent 0.5px);
-        background-position: 0 0, 14px 18px;
-        background-size: 26px 26px, 30px 30px;
-        opacity: 0.25;
+      .oman-ribbons {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.85;
       }
 
-      .glass-panel {
-        background: rgba(255, 255, 255, 0.72);
+      .oman-ribbons::before,
+      .oman-ribbons::after {
+        content: "";
+        position: absolute;
+        filter: blur(10px);
+      }
+
+      .oman-ribbons::before {
+        top: -10vh;
+        left: -5vw;
+        height: 28vh;
+        width: 42vw;
+        background: linear-gradient(90deg, rgba(166, 31, 46, 0.52), rgba(209, 171, 98, 0.18), transparent);
+        transform: rotate(-6deg);
+      }
+
+      .oman-ribbons::after {
+        right: -8vw;
+        bottom: -14vh;
+        height: 34vh;
+        width: 46vw;
+        background: linear-gradient(90deg, transparent, rgba(12, 107, 93, 0.32), rgba(250, 244, 234, 0.08));
+        transform: rotate(-8deg);
+      }
+
+      .deck-track {
+        display: flex;
+        min-height: 100vh;
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+
+      .slide {
+        position: relative;
+        width: 100vw;
+        min-height: 100vh;
+        flex: 0 0 100vw;
+        padding: 7rem 4rem 5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .slide::before {
+        content: "";
+        position: absolute;
+        inset: 1.5rem;
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+          rgba(6, 12, 22, 0.48);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        z-index: -1;
+      }
+
+      .slide-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .glass {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)),
+          rgba(8, 17, 29, 0.7);
         backdrop-filter: blur(16px);
       }
 
-      .chapter-kicker {
-        letter-spacing: 0.18em;
+      .eyebrow {
+        letter-spacing: 0.24em;
         text-transform: uppercase;
       }
 
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 700ms ease, transform 700ms ease;
+      .arabic-chip {
+        font-family: "Noto Naskh Arabic", serif;
       }
 
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .timeline-card::before {
-        content: "";
+      .ornament {
         position: absolute;
-        left: -30px;
-        top: 32px;
-        height: 10px;
-        width: 10px;
+        opacity: 0.18;
+        pointer-events: none;
+      }
+
+      .diamond-grid {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 18px 18px;
+        transform: rotate(45deg);
+      }
+
+      .source-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
         border-radius: 999px;
-        background: #c86f40;
-        box-shadow: 0 0 0 8px rgba(200, 111, 64, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.45rem 0.8rem;
+        color: rgba(250, 244, 234, 0.78);
+        font-size: 0.72rem;
+        line-height: 1rem;
+        text-decoration: none;
+        transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
       }
 
-      .timeline-rail::before {
-        content: "";
-        position: absolute;
-        left: 11px;
-        top: 0;
-        bottom: 0;
-        width: 1px;
-        background: linear-gradient(180deg, rgba(200, 111, 64, 0.5), rgba(16, 32, 43, 0.08));
+      .source-pill:hover {
+        border-color: rgba(209, 171, 98, 0.58);
+        color: #faf4ea;
+        transform: translateY(-1px);
       }
 
-      .metric-card {
-        border: 1px solid rgba(16, 32, 43, 0.08);
+      .metric-tile {
+        border: 1px solid rgba(255, 255, 255, 0.09);
         background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.62)),
-          rgba(255, 255, 255, 0.72);
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+          rgba(8, 17, 29, 0.62);
       }
 
-      .stat-number {
+      .stat-value {
         font-variant-numeric: tabular-nums;
       }
 
-      .roadmap-card {
+      .deck-dot {
+        height: 0.8rem;
+        width: 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.08);
+        transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+      }
+
+      .deck-dot.active {
+        transform: scale(1.18);
+        background: linear-gradient(135deg, #d1ab62, #d2434d);
+        border-color: transparent;
+      }
+
+      .nav-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+
+      .map-shell {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .map-marker {
+        position: absolute;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+      }
+
+      .map-marker button {
+        height: 1rem;
+        width: 1rem;
+        border-radius: 999px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.35);
+        box-shadow: 0 0 0 0 rgba(209, 171, 98, 0.25);
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .map-marker.current button.tone-primary {
+        background: #d2434d;
+      }
+
+      .map-marker.current button.tone-growth {
+        background: #d1ab62;
+      }
+
+      .map-marker.current button.tone-anchor {
+        background: #0c6b5d;
+      }
+
+      .map-marker.proposed button {
+        background: linear-gradient(135deg, #d2434d, #d1ab62 55%, #0c6b5d);
+        box-shadow: 0 0 0 10px rgba(209, 171, 98, 0.08);
+      }
+
+      .map-marker.is-active button,
+      .map-marker:hover button {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 14px rgba(209, 171, 98, 0.12);
+      }
+
+      .map-marker span {
+        white-space: nowrap;
+        font-size: 0.7rem;
+        line-height: 0.95rem;
+        color: rgba(250, 244, 234, 0.74);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .cycle-node {
         position: relative;
       }
 
-      .roadmap-card::after {
+      .cycle-node::before {
         content: "";
         position: absolute;
-        left: calc(100% + 12px);
-        top: 28px;
-        width: 34px;
+        top: 50%;
+        left: -0.8rem;
+        right: -0.8rem;
         height: 1px;
-        background: linear-gradient(90deg, rgba(200, 111, 64, 0.7), rgba(200, 111, 64, 0));
+        background: linear-gradient(90deg, rgba(209, 171, 98, 0.05), rgba(209, 171, 98, 0.55), rgba(209, 171, 98, 0.05));
+        z-index: -1;
       }
 
-      .roadmap-card:last-child::after {
-        display: none;
+      .cycle-badge {
+        height: 3rem;
+        width: 3rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+          rgba(10, 18, 31, 0.82);
       }
 
-      @media (max-width: 1279px) {
-        .roadmap-card::after {
-          display: none;
+      .step-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .step-card::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(210, 67, 77, 0), rgba(210, 67, 77, 0.9), rgba(12, 107, 93, 0.8));
+      }
+
+      .legend-dot {
+        height: 0.7rem;
+        width: 0.7rem;
+        border-radius: 999px;
+      }
+
+      .comparison-track {
+        position: relative;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .comparison-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #d2434d 0%, #d1ab62 52%, #0c6b5d 100%);
+      }
+
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, rgba(12, 107, 93, 0.16), transparent 24%), #07111f;
+      }
+
+      .loading-mark {
+        position: relative;
+        height: 7rem;
+        width: 7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .loading-mark::before,
+      .loading-mark::after {
+        content: "";
+        position: absolute;
+        border-radius: inherit;
+      }
+
+      .loading-mark::before {
+        inset: 0.9rem;
+        border-left: 0.45rem solid #d2434d;
+        border-top: 0.45rem solid transparent;
+        border-bottom: 0.45rem solid transparent;
+        transform: rotate(15deg);
+      }
+
+      .loading-mark::after {
+        inset: 1.35rem;
+        background: linear-gradient(180deg, rgba(12, 107, 93, 0.6), rgba(209, 171, 98, 0.25));
+      }
+
+      .scroll-cue {
+        animation: float 1.6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
         }
       }
 
-      .chart-shell canvas {
-        width: 100% !important;
-        height: 100% !important;
-      }
+      @media (max-width: 1023px) {
+        body {
+          overflow-x: hidden;
+        }
 
-      #scroll-progress {
-        transform-origin: left center;
-        transform: scaleX(0);
+        body.deck-mode {
+          overflow: auto;
+        }
+
+        .deck-track {
+          display: block;
+          min-height: auto;
+          transform: none !important;
+        }
+
+        .slide {
+          width: 100%;
+          min-height: auto;
+          padding: 6.75rem 1.25rem 2.25rem;
+          flex: none;
+        }
+
+        .slide::before {
+          inset: 0.75rem;
+          border-radius: 1.35rem;
+        }
+
+        .mobile-stack {
+          grid-template-columns: 1fr !important;
+        }
+
+        .cycle-node::before {
+          display: none;
+        }
+
+        .top-controls,
+        .slide-nav,
+        .deck-hint {
+          display: none !important;
+        }
       }
     </style>
   </head>
-  <body class="font-sans text-ink antialiased selection:bg-ember/20">
-    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-1 bg-ember"></div>
+  <body class="font-sans text-pearl antialiased">
+    <div class="noise"></div>
+    <div class="oman-ribbons"></div>
 
-    <div class="pointer-events-none fixed inset-0 -z-10">
-      <div class="grid-overlay absolute inset-0"></div>
-      <div class="grain-overlay absolute inset-0"></div>
+    <div id="loadingScreen" class="loading-screen">
+      <div class="flex flex-col items-center gap-6 text-center">
+        <div class="loading-mark"></div>
+        <div>
+          <p class="eyebrow text-xs font-semibold text-pearl/65">Ru'ya 2040 Future Makers Mission</p>
+          <p class="mt-3 font-display text-4xl">وزارة المستقبل المدرسي</p>
+        </div>
+      </div>
     </div>
 
-    <header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur-lg">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-tide">Oman Education Story</p>
-          <p class="text-xs text-slatewarm">Single-file narrative report</p>
+    <div class="top-controls fixed inset-x-0 top-0 z-50 px-4 pt-4 lg:px-6">
+      <div class="mx-auto flex max-w-[96vw] items-center justify-between rounded-full border border-white/10 bg-night/60 px-4 py-3 shadow-deck backdrop-blur-xl">
+        <div class="flex items-center gap-4">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5">
+            <svg viewBox="0 0 40 40" class="h-6 w-6" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(255,255,255,0.15)" />
+              <path d="M20 8c-5.8 2-9.5 7.2-9.5 12.8 0 5.6 3.7 10.7 9.5 12.7-2.1-2.6-3.2-5.8-3.2-9.5S17.9 10.7 20 8Z" fill="#d2434d" />
+              <path d="M20.3 8.5c7.6 1.8 12.7 7.2 12.7 13.5 0 6.3-5 11.4-12.5 13.2 6.6-3.2 10.2-8 10.2-13.4 0-5.3-3.7-10.2-10.4-13.3Z" fill="rgba(12,107,93,0.75)" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow text-[0.62rem] font-semibold text-pearl/55">Government Presentation</p>
+            <p class="text-sm font-semibold text-pearl/90">OctaKidz x Oman Ministry Concept Deck</p>
+          </div>
         </div>
-        <nav class="hidden items-center gap-6 text-sm text-ink/75 md:flex">
-          <a class="transition hover:text-ember" href="#history">History</a>
-          <a class="transition hover:text-ember" href="#system">System</a>
-          <a class="transition hover:text-ember" href="#boards">Boards</a>
-          <a class="transition hover:text-ember" href="#why-now">Why Now</a>
-          <a class="transition hover:text-ember" href="#oim">OIM Blueprint</a>
-        </nav>
+        <div class="flex items-center gap-2">
+          <a
+            href="./audit-story.html"
+            class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-pearl/80 transition hover:border-gold/50 hover:text-pearl"
+          >
+            Detailed Audit
+          </a>
+          <button
+            id="openSources"
+            class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-pearl/80 transition hover:border-gold/50 hover:text-pearl"
+            type="button"
+          >
+            Evidence Desk
+          </button>
+        </div>
       </div>
-    </header>
+    </div>
 
-    <main>
-      <section class="relative overflow-hidden px-5 pb-16 pt-14 lg:px-8 lg:pb-24 lg:pt-20">
-        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-end">
-          <div class="reveal lg:col-span-7">
-            <p class="chapter-kicker text-xs font-semibold text-tide">A data-led story about schools, systems, and the next policy move</p>
-            <h1 class="mt-5 max-w-4xl font-display text-5xl leading-[0.94] text-ink sm:text-6xl lg:text-8xl">
-              From 3 schools in 1970 to a nation preparing for an innovation-first classroom future.
-            </h1>
-            <p class="mt-6 max-w-2xl text-base leading-8 text-ink/72 sm:text-lg">
-              This page turns your Oman education research into a shareable, single-file narrative. It explains how the system grew, who controls it, which boards operate in the market, where the gaps remain, and how an AIM-style mission could be launched across government and private schools.
-            </p>
-
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#history"
-                class="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition hover:bg-tide"
-              >
-                Start the story
-              </a>
-              <a
-                href="#oim"
-                class="rounded-full border border-ink/15 bg-white/70 px-5 py-3 text-sm font-semibold text-ink transition hover:border-ember/40 hover:text-ember"
-              >
-                Jump to OIM blueprint
-              </a>
+    <div id="sourceModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-night/78 px-4 py-10 backdrop-blur-md">
+      <div class="max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-carbon shadow-deck">
+        <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+          <div>
+            <p class="eyebrow text-xs font-semibold text-pearl/50">Evidence Desk</p>
+            <h2 class="mt-2 font-display text-3xl text-pearl">Primary sources and quote-ready links</h2>
+          </div>
+          <button
+            id="closeSources"
+            class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-pearl/75"
+            type="button"
+          >
+            Close
+          </button>
+        </div>
+        <div class="grid max-h-[calc(88vh-92px)] gap-6 overflow-y-auto px-6 py-6 lg:grid-cols-2">
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+            <p class="eyebrow text-xs font-semibold text-gold">Oman official sources</p>
+            <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/78">
+              <a class="block hover:text-pearl" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">Ministry of Education 2023/24 school-year statistics</a>
+              <a class="block hover:text-pearl" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">Ministry of Education 2025 future-skills, AI, labs, and digitalization update</a>
+              <a class="block hover:text-pearl" href="https://home.moe.gov.om/?GetLang=en" target="_blank" rel="noreferrer">Ministry of Education portal and school-map entry point</a>
+              <a class="block hover:text-pearl" href="https://www.oman2040.om/?lang=en" target="_blank" rel="noreferrer">Oman Vision 2040 official portal</a>
+              <a class="block hover:text-pearl" href="https://www.oman2040.om/faq?lang=en" target="_blank" rel="noreferrer">Oman Vision 2040 priorities and pillars</a>
+              <a class="block hover:text-pearl" href="https://main.moe.gov.om/en/topics/0/show/2220" target="_blank" rel="noreferrer">School Creativity Award launch</a>
             </div>
           </div>
-
-          <div class="reveal lg:col-span-5">
-            <div class="glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial">
-              <div class="grid gap-4 sm:grid-cols-2">
-                <div class="metric-card rounded-3xl p-5">
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Formal schools in 1970</p>
-                  <p class="stat-number mt-4 font-display text-5xl text-ink">3</p>
-                  <p class="mt-2 text-sm text-ink/70">About 900 students nationwide before the modern expansion era began.</p>
-                </div>
-                <div class="metric-card rounded-3xl p-5">
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Schools in 2023</p>
-                  <p class="stat-number mt-4 font-display text-5xl text-ink">2,133</p>
-                  <p class="mt-2 text-sm text-ink/70">Government, private, bilingual, and international institutions combined.</p>
-                </div>
-                <div class="metric-card rounded-3xl p-5">
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Students in 2025-26</p>
-                  <p class="stat-number mt-4 font-display text-4xl text-ink">854,540</p>
-                  <p class="mt-2 text-sm text-ink/70">Across public and private schools, with government schools still serving the majority.</p>
-                </div>
-                <div class="metric-card rounded-3xl p-5">
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Vision 2040 pressure</p>
-                  <p class="stat-number mt-4 font-display text-4xl text-ink">550k+</p>
-                  <p class="mt-2 text-sm text-ink/70">Expected Omani workforce entrants by 2032, pushing education toward stronger innovation outcomes.</p>
-                </div>
-              </div>
-
-              <div class="mt-5 rounded-[1.6rem] bg-ink px-5 py-5 text-paper">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <p class="text-xs uppercase tracking-[0.25em] text-paper/70">Core takeaway</p>
-                    <p class="mt-3 max-w-md text-sm leading-7 text-paper/88">
-                      Oman has built scale, access, and central oversight. The next challenge is quality: critical thinking, STEM depth, school-level innovation infrastructure, and better talent pipelines into a post-oil economy.
-                    </p>
-                  </div>
-                  <div class="rounded-full border border-paper/20 px-3 py-2 text-xs font-semibold text-paper/75">
-                    March 2026 research pack
-                  </div>
-                </div>
-              </div>
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+            <p class="eyebrow text-xs font-semibold text-gold">Youth and workforce pressure</p>
+            <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/78">
+              <a class="block hover:text-pearl" href="https://www.unicef.org/oman/adolescent-and-youth-development" target="_blank" rel="noreferrer">UNICEF Oman adolescent and youth development</a>
+              <a class="block hover:text-pearl" href="https://www.unicef.org/executiveboard/media/32571/file/2025-PL22-Oman-CPD-EN-ODS.PDF" target="_blank" rel="noreferrer">UNICEF 2025 country programme document for Oman</a>
+              <a class="block hover:text-pearl" href="https://www.omaninfo.om/images/library/file/Book171800.pdf" target="_blank" rel="noreferrer">OmanInfo summary citing IMF labor-market pressure</a>
+              <a class="block hover:text-pearl" href="https://blogs.worldbank.org/en/arabvoices/oman-vision-2040" target="_blank" rel="noreferrer">World Bank on Oman Vision 2040</a>
+            </div>
+          </div>
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+            <p class="eyebrow text-xs font-semibold text-gold">Private-school and cluster context</p>
+            <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/78">
+              <a class="block hover:text-pearl" href="https://www.middleeastbriefing.com/news/investing-in-omans-education-sector-a-growing-opportunity/" target="_blank" rel="noreferrer">Middle East Briefing on Oman's education sector</a>
+              <a class="block hover:text-pearl" href="https://www.mordorintelligence.com/industry-reports/oman-private-k12-education-market" target="_blank" rel="noreferrer">Mordor Intelligence on Oman private K-12 market</a>
+              <a class="block hover:text-pearl" href="https://www.indemb-oman.gov.in/eoi.php?id=indian-schools-in-oman" target="_blank" rel="noreferrer">Embassy of India in Oman: Indian schools</a>
+            </div>
+          </div>
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+            <p class="eyebrow text-xs font-semibold text-gold">OctaKidz official pages</p>
+            <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/78">
+              <a class="block hover:text-pearl" href="https://octakidz.com/about-us" target="_blank" rel="noreferrer">About OctaKidz</a>
+              <a class="block hover:text-pearl" href="https://octakidz.com/why-octaKidz" target="_blank" rel="noreferrer">Why OctaKidz</a>
+              <a class="block hover:text-pearl" href="https://octakidz.com/programs" target="_blank" rel="noreferrer">Programs: 75+ challenges, 52 weeks, 7 booklets</a>
+              <a class="block hover:text-pearl" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">AI reporting and parent reports</a>
+              <a class="block hover:text-pearl" href="https://octakidz.com/contact-us" target="_blank" rel="noreferrer">Contact information</a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section id="history" class="px-5 py-14 lg:px-8 lg:py-24">
-        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr]">
-          <div class="reveal lg:sticky lg:top-28 lg:self-start">
-            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 1</p>
-            <h2 class="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">
-              The long arc of Oman's school system.
-            </h2>
-            <p class="mt-5 max-w-xl text-base leading-8 text-ink/72">
-              Oman's education story is unusually compressed in time. It moves from mosque-based and Quranic learning before 1970 to a national network of public and private schools, a School Education Law, digital platforms, and Vision 2040 targets in just a few decades.
-            </p>
+    <div class="slide-nav fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 items-center gap-4 xl:flex">
+      <div class="nav-label text-[0.58rem] font-semibold uppercase tracking-[0.36em] text-pearl/35">Slides</div>
+      <div id="dotNav" class="flex flex-col gap-3"></div>
+    </div>
 
-            <div class="glass-panel mt-8 rounded-[2rem] border border-white/60 p-6 shadow-editorial">
-              <div class="chart-shell h-[320px]">
-                <canvas id="growthChart" aria-label="Growth of schools and students in Oman"></canvas>
-              </div>
-              <p class="mt-4 text-sm leading-7 text-ink/70">
-                The steep expansion matters because the next challenge is no longer only access. It is about modern pedagogy, innovation capacity, and labor-market fit.
-              </p>
-            </div>
-          </div>
+    <div class="deck-hint fixed bottom-5 left-6 z-40 hidden rounded-full border border-white/10 bg-night/60 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-pearl/55 backdrop-blur lg:block">
+      <span class="scroll-cue inline-flex items-center gap-2">
+        <span>Use</span>
+        <span class="rounded-full border border-white/12 px-2 py-1 text-[0.68rem]">←</span>
+        <span class="rounded-full border border-white/12 px-2 py-1 text-[0.68rem]">→</span>
+        <span>or scroll</span>
+      </span>
+    </div>
 
-          <div class="reveal relative pl-10 timeline-rail">
-            <div id="historyTimeline" class="space-y-6"></div>
-          </div>
-        </div>
-      </section>
+    <div class="fixed bottom-5 right-6 z-40 hidden items-center gap-3 rounded-full border border-white/10 bg-night/60 px-4 py-2 text-xs font-semibold text-pearl/65 backdrop-blur lg:flex">
+      <button id="prevButton" class="rounded-full border border-white/12 px-3 py-1.5 transition hover:border-gold/50 hover:text-pearl" type="button">
+        Previous
+      </button>
+      <span id="slideIndicator" class="min-w-[6rem] text-center tracking-[0.22em] text-pearl/55">01 / 11</span>
+      <button id="nextButton" class="rounded-full border border-white/12 px-3 py-1.5 transition hover:border-gold/50 hover:text-pearl" type="button">
+        Next
+      </button>
+    </div>
 
-      <section id="system" class="px-5 py-14 lg:px-8 lg:py-24">
-        <div class="mx-auto max-w-7xl">
-          <div class="reveal max-w-3xl">
-            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 2</p>
-            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">How the system works today.</h2>
-            <p class="mt-5 text-base leading-8 text-ink/72">
-              Oman's school system is highly centralized. The Ministry of Education sets policy, curriculum, assessment norms, and calendars for public schools and also approves the operating framework for private and international schools.
-            </p>
-          </div>
+    <main id="presentation">
+      <div id="deckTrack" class="deck-track">
+        <section class="slide">
+          <div class="ornament diamond-grid absolute right-[11%] top-[16%] h-28 w-28"></div>
+          <div class="ornament absolute bottom-[14%] right-[8%] h-48 w-48 rounded-full border border-white/10"></div>
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="rounded-full border border-ruby/40 bg-ruby/12 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-ruby">Proposal deck</span>
+                    <span class="rounded-full border border-emerald/35 bg-emerald/10 px-4 py-2 text-sm text-pearl/78 arabic-chip">رؤية 2040 • صُنّاع المستقبل</span>
+                  </div>
+                </div>
 
-          <div class="mt-10 grid gap-6 lg:grid-cols-12">
-            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-5">
-              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Control structure</p>
-              <div class="mt-6 space-y-4">
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Top layer</p>
-                  <h3 class="mt-2 text-lg font-semibold">Ministry of Education</h3>
-                  <p class="mt-2 text-sm leading-7 text-ink/72">
-                    Runs public school policy, curriculum, staffing models, academic standards, and sector-wide oversight.
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-pearl/45">A national capability engine for Oman</p>
+                  <h1 class="mt-5 max-w-4xl font-display text-6xl leading-[0.9] text-pearl lg:text-[6.8rem]">
+                    Ru'ya 2040
+                    <span class="block text-gold">Future Makers Mission</span>
+                  </h1>
+                  <p class="mt-6 max-w-2xl text-lg leading-8 text-pearl/72">
+                    A presentation-led concept for the Government of Oman showing how OctaKidz can help turn the national school system into a measurable pipeline of higher-order thinkers, innovation-ready youth, and future workforce creators.
                   </p>
                 </div>
-                <div class="grid gap-4 sm:grid-cols-2">
-                  <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                    <p class="text-xs uppercase tracking-[0.2em] text-tide">Public schools</p>
-                    <p class="mt-3 text-3xl font-display">1,269</p>
-                    <p class="mt-2 text-sm leading-7 text-ink/70">Free up to secondary level and overwhelmingly Arabic-medium with state control.</p>
+
+                <div class="grid gap-4 sm:grid-cols-3" data-animate>
+                  <div class="metric-tile rounded-[1.6rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Public-school base</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-pearl">1,270</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">Government schools in the 2023/24 school year.</p>
                   </div>
-                  <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                    <p class="text-xs uppercase tracking-[0.2em] text-tide">Private schools</p>
-                    <p class="mt-3 text-3xl font-display">864+</p>
-                    <p class="mt-2 text-sm leading-7 text-ink/70">MoE-registered, fee-based, and curriculum-regulated even when international.</p>
+                  <div class="metric-tile rounded-[1.6rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Students</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-pearl">782,818</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">Public-school learners already inside one governable system.</p>
+                  </div>
+                  <div class="metric-tile rounded-[1.6rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Teachers</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-pearl">60,840</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">A national teaching base that can be upskilled and mobilized.</p>
                   </div>
                 </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-moss">School law shift</p>
-                  <p class="mt-2 text-sm leading-7 text-ink/72">
-                    Royal Decree 31/2023 reinforced compulsory schooling, non-discrimination, and stronger penalties for non-enrollment.
+              </div>
+
+              <div class="grid gap-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6 shadow-deck">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="eyebrow text-[0.62rem] font-semibold text-gold">The promise</p>
+                      <h2 class="mt-3 font-display text-4xl leading-tight">From school infrastructure to national capability infrastructure.</h2>
+                    </div>
+                    <div class="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-pearl/55">
+                      Government focus
+                    </div>
+                  </div>
+                  <div class="mt-6 h-px bg-gradient-to-r from-ruby/60 via-gold/60 to-emerald/60"></div>
+                  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Why it resonates with ministries</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">
+                        It begins with workforce pressure, governorate inclusion, and measurable human-capital outcomes, not with robotics kits.
+                      </p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Why OctaKidz fits</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">
+                        It already combines screen-free activity design, AI insight, and child-development reporting in a way ministries can operationalize.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Positioning line</p>
+                  <p class="mt-3 text-2xl leading-tight text-pearl/90">
+                    Oman has already built the school system.
+                    <span class="block text-gold">Now it can build the innovation pipeline inside it.</span>
                   </p>
                 </div>
               </div>
             </div>
 
-            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-7">
-              <div class="grid gap-6 lg:grid-cols-2">
-                <div>
-                  <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">School mix</p>
-                  <div class="chart-shell mt-5 h-[260px]">
-                    <canvas id="schoolMixChart" aria-label="School mix in Oman"></canvas>
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">MoE 2023/24 school-year statistics</a>
+              <a class="source-pill" href="https://www.oman2040.om/?lang=en" target="_blank" rel="noreferrer">Oman Vision 2040 official portal</a>
+              <a class="source-pill" href="https://octakidz.com/about-us" target="_blank" rel="noreferrer">OctaKidz official overview</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="ornament absolute left-[8%] top-[20%] h-28 w-28 rounded-full border border-ruby/20"></div>
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">Why now</p>
+                  <h2 class="mt-4 max-w-2xl font-display text-6xl leading-[0.92] text-pearl">
+                    Demographic pressure is becoming a capability question.
+                  </h2>
+                  <p class="mt-5 max-w-xl text-lg leading-8 text-pearl/72">
+                    Vision 2040 calls for a knowledge-based economy. The next policy question is whether Oman can discover stronger thinkers early enough, across all governorates, before the workforce gap widens further.
+                  </p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2" data-animate>
+                  <div class="metric-tile rounded-[1.5rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Youth unemployment</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-ruby">15.8%</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">UNICEF Oman for ages 18-24 in 2022. The 2025 country programme also reports 13.4% for ages 15-24.</p>
+                  </div>
+                  <div class="metric-tile rounded-[1.5rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Working-age entrants by 2032</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-gold">550k</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">OmanInfo's IMF-cited labor-market summary puts national urgency in economic terms.</p>
+                  </div>
+                  <div class="metric-tile rounded-[1.5rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Jobs needed by 2032</p>
+                    <p class="stat-value mt-3 font-display text-5xl text-pearl">220k+</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">Education must now translate better into innovation readiness and employability.</p>
+                  </div>
+                  <div class="metric-tile rounded-[1.5rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Vision 2040 priority</p>
+                    <p class="mt-3 font-display text-4xl text-emerald">Human capability</p>
+                    <p class="mt-3 text-sm leading-6 text-pearl/65">Education, learning, scientific research, and national capabilities are explicit national priorities.</p>
                   </div>
                 </div>
-                <div>
-                  <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Learner distribution</p>
-                  <div class="chart-shell mt-5 h-[260px]">
-                    <canvas id="stageChart" aria-label="Student distribution by grade bands in Oman"></canvas>
+              </div>
+
+              <div class="grid gap-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6 shadow-deck">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Workforce pressure visual</p>
+                      <h3 class="mt-2 text-lg font-semibold text-pearl">Entrants versus jobs</h3>
+                    </div>
+                    <span class="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-pearl/55">2032 outlook</span>
+                  </div>
+                  <div class="mt-6 h-[330px]">
+                    <canvas id="pressureChart" aria-label="Workforce entrants versus jobs needed by 2032"></canvas>
+                  </div>
+                </div>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Strategic read</p>
+                  <p class="mt-3 text-2xl leading-tight text-pearl/90">
+                    This mission converts demographic pressure into innovation capacity.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://www.unicef.org/oman/adolescent-and-youth-development" target="_blank" rel="noreferrer">UNICEF Oman youth data</a>
+              <a class="source-pill" href="https://www.unicef.org/executiveboard/media/32571/file/2025-PL22-Oman-CPD-EN-ODS.PDF" target="_blank" rel="noreferrer">UNICEF 2025 country document</a>
+              <a class="source-pill" href="https://www.omaninfo.om/images/library/file/Book171800.pdf" target="_blank" rel="noreferrer">OmanInfo / IMF labor-market pressure</a>
+              <a class="source-pill" href="https://www.oman2040.om/faq?lang=en" target="_blank" rel="noreferrer">Vision 2040 priorities</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[1fr_1fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">Oman today</p>
+                  <h2 class="mt-4 max-w-2xl font-display text-6xl leading-[0.92] text-pearl">
+                    The ministry already has the scale and the modernization momentum.
+                  </h2>
+                  <p class="mt-5 max-w-xl text-lg leading-8 text-pearl/72">
+                    The case for a national mission is strong because the system is already centralized, digitally modernizing, and capable of coordinated rollout through schools, teachers, and governorate directorates.
+                  </p>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6" data-animate>
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Why public schools matter</p>
+                      <h3 class="mt-2 text-lg font-semibold text-pearl">National transformation sits in the public system</h3>
+                    </div>
+                    <span class="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-pearl/55">2023 context</span>
+                  </div>
+                  <div class="mt-6 h-[300px]">
+                    <canvas id="publicShareChart" aria-label="Public and private share in Oman's school system"></canvas>
+                  </div>
+                  <p class="mt-4 text-sm leading-7 text-pearl/68">
+                    Private-school participation is meaningful, but the core lever remains government schools. That makes ministry-led orchestration the most powerful path.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2" data-animate>
+                <div class="metric-tile rounded-[1.6rem] p-5">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Digital curricula</p>
+                  <p class="mt-3 text-3xl font-display text-pearl">Grades 1-12</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">The Ministry reports curriculum digitization and interactive content deployment across the school system.</p>
+                </div>
+                <div class="metric-tile rounded-[1.6rem] p-5">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Immersive content</p>
+                  <p class="mt-3 text-3xl font-display text-pearl">VR + AR</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Virtual reality, augmented reality, simulations, games, and multimedia are already being integrated.</p>
+                </div>
+                <div class="metric-tile rounded-[1.6rem] p-5">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Science labs</p>
+                  <p class="stat-value mt-3 font-display text-5xl text-gold">77</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Refurbished in the third phase, after 118 laboratories in the first and second phases.</p>
+                </div>
+                <div class="metric-tile rounded-[1.6rem] p-5">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Teacher mobilization</p>
+                  <p class="stat-value mt-3 font-display text-5xl text-emerald">4,000</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Approximate newly appointed teachers reached by orientation programmes in 2025/26.</p>
+                </div>
+                <div class="glass rounded-[1.6rem] border border-white/10 p-5 sm:col-span-2">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Ministry read-through</p>
+                  <p class="mt-3 text-2xl leading-tight text-pearl/90">
+                    Oman has already built the digital layer.
+                    <span class="block text-gold">The mission adds the capability, reporting, and recognition layer.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">MoE 2023/24 statistics</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE 2025 AI, labs, and digitalization update</a>
+              <a class="source-pill" href="https://www.middleeastbriefing.com/news/investing-in-omans-education-sector-a-growing-opportunity/" target="_blank" rel="noreferrer">Middle East Briefing: 23% private share</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[0.86fr_1.14fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">The national gap</p>
+                  <h2 class="mt-4 max-w-xl font-display text-6xl leading-[0.92] text-pearl">
+                    Academic scale is visible.
+                    <span class="block text-gold">Capability scale is not.</span>
+                  </h2>
+                  <p class="mt-5 max-w-lg text-lg leading-8 text-pearl/72">
+                    The strongest government argument is not that Oman lacks talent. It is that Oman needs a visible, repeatable, measurable system that discovers and grows more of that talent earlier and more evenly.
+                  </p>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6" data-animate>
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Core policy line</p>
+                  <p class="mt-4 text-2xl leading-tight text-pearl/90">
+                    Do not wait until university to discover who the future builders are.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2" data-animate>
+                <div class="step-card glass rounded-[1.7rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Gap 01</p>
+                  <h3 class="mt-3 text-xl font-semibold text-pearl">Marks are visible. Thinking patterns are not.</h3>
+                  <p class="mt-4 text-sm leading-7 text-pearl/68">
+                    Parents and policymakers usually see grades, not reliable signals of problem-solving, curiosity, or innovation confidence.
+                  </p>
+                </div>
+                <div class="step-card glass rounded-[1.7rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Gap 02</p>
+                  <h3 class="mt-3 text-xl font-semibold text-pearl">Competitions exist. Continuous pipelines do not.</h3>
+                  <p class="mt-4 text-sm leading-7 text-pearl/68">
+                    Strong student outcomes already appear in Olympiads and awards, but systematic nationwide talent discovery is still fragmented.
+                  </p>
+                </div>
+                <div class="step-card glass rounded-[1.7rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Gap 03</p>
+                  <h3 class="mt-3 text-xl font-semibold text-pearl">Infrastructure exists. The innovation layer remains thin.</h3>
+                  <p class="mt-4 text-sm leading-7 text-pearl/68">
+                    Oman is digitizing content and refreshing labs, but still needs structured problem-solving, reflection, AI creativity, and applied learning cycles.
+                  </p>
+                </div>
+                <div class="step-card glass rounded-[1.7rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Gap 04</p>
+                  <h3 class="mt-3 text-xl font-semibold text-pearl">Talent visibility is too concentrated.</h3>
+                  <p class="mt-4 text-sm leading-7 text-pearl/68">
+                    A ministry-facing mission must say this clearly: not only Muscat, not only elite schools, not only existing winners.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE on science, innovation, and future skills</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2220" target="_blank" rel="noreferrer">School Creativity Award example</a>
+              <a class="source-pill" href="./audit-story.html">Detailed audit and board-level context</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="ornament absolute left-[5%] top-[16%] h-64 w-64 rounded-full border border-white/6"></div>
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[1fr_1fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">What OctaKidz can deliver</p>
+                  <h2 class="mt-4 max-w-2xl font-display text-6xl leading-[0.92] text-pearl">
+                    Not a lab vendor.
+                    <span class="block text-gold">An implementation engine.</span>
+                  </h2>
+                  <p class="mt-5 max-w-xl text-lg leading-8 text-pearl/72">
+                    The right government framing is simple: OctaKidz is not the mission itself. It is the engine that can power a ministry-owned mission through activity design, AI evaluation, facilitation support, and structured reporting.
+                  </p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2" data-animate>
+                  <div class="metric-tile rounded-[1.6rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Program backbone</p>
+                    <p class="mt-3 text-3xl font-display text-pearl">75+ challenges</p>
+                    <p class="mt-3 text-sm leading-7 text-pearl/68">Screen-free, hands-on activities across a 52-week format.</p>
+                  </div>
+                  <div class="metric-tile rounded-[1.6rem] p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Learning architecture</p>
+                    <p class="mt-3 text-3xl font-display text-pearl">8 intelligences</p>
+                    <p class="mt-3 text-sm leading-7 text-pearl/68">Mapped to 35+ skills with AI-supported feedback and future-pathway insight.</p>
                   </div>
                 </div>
               </div>
 
-              <div class="mt-7 grid gap-4 sm:grid-cols-3">
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Structure</p>
-                  <p class="mt-3 text-lg font-semibold">4 + 6 + 2</p>
-                  <p class="mt-2 text-sm text-ink/72">Basic Education Cycle 1, Cycle 2, then Secondary Education.</p>
+              <div class="grid gap-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6 shadow-deck">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                      <p class="eyebrow text-[0.62rem] font-semibold text-ruby">How it works</p>
+                      <ol class="mt-4 space-y-3 text-sm leading-7 text-pearl/72">
+                        <li>1. Open the booklet</li>
+                        <li>2. Create and explore</li>
+                        <li>3. Upload work</li>
+                        <li>4. Reports and careers</li>
+                      </ol>
+                    </div>
+                    <div class="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                      <p class="eyebrow text-[0.62rem] font-semibold text-ruby">AI reporting</p>
+                      <ol class="mt-4 space-y-3 text-sm leading-7 text-pearl/72">
+                        <li>Fortnightly reports</li>
+                        <li>Monthly progress views</li>
+                        <li>Annual growth reports</li>
+                        <li>Parent-facing insight summaries</li>
+                      </ol>
+                    </div>
+                  </div>
                 </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Teachers</p>
-                  <p class="mt-3 text-lg font-semibold">72,845</p>
-                  <p class="mt-2 text-sm text-ink/72">Total teachers across all schools, with 87.6% Omanisation in government schools.</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Early years gap</p>
-                  <p class="mt-3 text-lg font-semibold">~15%</p>
-                  <p class="mt-2 text-sm text-ink/72">Kindergarten participation remains low relative to many GCC peers.</p>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <div class="mt-8 grid gap-6 lg:grid-cols-3">
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Public model</p>
-              <h3 class="mt-3 text-2xl font-display">Free and centrally managed</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">
-                Public schools are free up to secondary level and mostly serve Omani nationals. Gender segregation begins from Grade 5 onward.
-              </p>
-            </div>
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Private market</p>
-              <h3 class="mt-3 text-2xl font-display">Diverse but regulated</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">
-                Private schools include Arabic-medium, bilingual, and international institutions. They operate with more flexibility, but still within MoE approval rules.
-              </p>
-            </div>
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Digital direction</p>
-              <h3 class="mt-3 text-2xl font-display">Vision 2040 alignment</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">
-                Noor, AI literacy initiatives, device frameworks, and the E-school project show strong intent, but system-wide hands-on innovation infrastructure is still limited.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="boards" class="px-5 py-14 lg:px-8 lg:py-24">
-        <div class="mx-auto max-w-7xl">
-          <div class="reveal max-w-3xl">
-            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 3</p>
-            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">Which boards and school pathways are available in Oman?</h2>
-            <p class="mt-5 text-base leading-8 text-ink/72">
-              Oman is not entirely a one-board market. The public system is state-led, but the private sector hosts multiple curricula serving both Omanis and expatriate communities, especially in Muscat.
-            </p>
-          </div>
-
-          <div id="boardGrid" class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
-
-          <div class="mt-8 grid gap-6 lg:grid-cols-12">
-            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-7">
-              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">What the board mix tells us</p>
-              <div class="mt-5 grid gap-4 sm:grid-cols-3">
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">National core</p>
-                  <p class="mt-3 text-lg font-semibold">MoE curriculum</p>
-                  <p class="mt-2 text-sm text-ink/72">The dominant system and the foundation of national education policy.</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Indian network</p>
-                  <p class="mt-3 text-lg font-semibold">22 CBSE schools</p>
-                  <p class="mt-2 text-sm text-ink/72">A strong bridge for STEM mentors, curriculum transfer, and India-Oman innovation collaboration.</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Premium segment</p>
-                  <p class="mt-3 text-lg font-semibold">British-led market</p>
-                  <p class="mt-2 text-sm text-ink/72">British curriculum held 65.42% of private K-12 market share in 2025.</p>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Mission layer proposed for Oman</p>
+                  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Teacher enablement</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Workshops, facilitation guides, and teacher recognition architecture.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Parent partnership</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Child-strength reports and simple home support signals beyond marks.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">District dashboards</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">School, wilayat, and governorate visibility for participation and capability growth.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">National reporting cycle</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">A repeating six-month engine culminating in recognition and ministry review.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-ink p-6 text-paper lg:col-span-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-paper/70">Private school market pulse</p>
-              <p class="mt-4 font-display text-5xl text-paper">USD 2.45B</p>
-              <p class="mt-3 text-sm leading-7 text-paper/80">
-                Estimated K-12 private market size in 2025, projected to reach USD 4.55B by 2031. Muscat holds the largest share of enrollments, while Dhofar is among the fastest-growing governorates.
-              </p>
-              <div class="mt-6 rounded-3xl border border-paper/12 bg-paper/8 p-5">
-                <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Why this matters for policy</p>
-                <p class="mt-3 text-sm leading-7 text-paper/84">
-                  An innovation mission does not need to start from zero. Oman can combine state reach through public schools with private-school labs, expatriate school ecosystems, and PPP co-funding models.
-                </p>
-              </div>
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://octakidz.com/programs" target="_blank" rel="noreferrer">OctaKidz programs</a>
+              <a class="source-pill" href="https://octakidz.com/why-octaKidz" target="_blank" rel="noreferrer">Why OctaKidz</a>
+              <a class="source-pill" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">OctaKidz AI reporting</a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="why-now" class="px-5 py-14 lg:px-8 lg:py-24">
-        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div class="reveal lg:sticky lg:top-28 lg:self-start">
-            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 4</p>
-            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">Why Oman needs an AIM-style mission now.</h2>
-            <p class="mt-5 text-base leading-8 text-ink/72">
-              The biggest case is not only educational. It is economic. Oman wants a knowledge-driven, post-oil economy under Vision 2040, yet the school system still faces rote learning, STEM capacity gaps, weak school-level tinkering infrastructure, and a sizable employment challenge among youth.
-            </p>
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">Human architecture</p>
+                  <h2 class="mt-4 max-w-xl font-display text-6xl leading-[0.92] text-pearl">
+                    The mission only works when students, teachers, and parents move together.
+                  </h2>
+                  <p class="mt-5 max-w-lg text-lg leading-8 text-pearl/72">
+                    This should feel system-wide, not like an extracurricular overlay. OctaKidz can help the ministry build a three-pillar model where each group gets visible value.
+                  </p>
+                </div>
 
-            <div class="glass-panel mt-8 rounded-[2rem] border border-white/60 p-6 shadow-editorial">
-              <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Youth unemployment</p>
-                  <p class="mt-3 text-4xl font-display">13.92%</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Workforce entrants by 2032</p>
-                  <p class="mt-3 text-4xl font-display">550k+</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">National startup ecosystem rank</p>
-                  <p class="mt-3 text-4xl font-display">#99</p>
-                </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Innovation target</p>
-                  <p class="mt-3 text-4xl font-display">Top 20</p>
+                <div class="glass rounded-[2rem] border border-white/10 p-6" data-animate>
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Ministry-facing promise</p>
+                  <p class="mt-4 text-2xl leading-tight text-pearl/92">
+                    Students become discoverable, teachers become visible enablers, and parents become informed long-term partners.
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div class="grid gap-5 md:grid-cols-2" id="reasonGrid"></div>
-        </div>
-
-        <div class="mx-auto mt-8 max-w-7xl">
-          <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
-            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">The friction points an innovation mission must solve</p>
-            <div id="challengeGrid" class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="oim" class="px-5 py-14 lg:px-8 lg:py-24">
-        <div class="mx-auto max-w-7xl">
-          <div class="reveal max-w-4xl">
-            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 5</p>
-            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">
-              A practical AIM-style framework for Oman: Oman Innovation Mission.
-            </h2>
-            <p class="mt-5 text-base leading-8 text-ink/72">
-              The proposed solution is an Oman Innovation Mission, or OIM, with a school-facing brand such as Tafkeer Labs. The model adapts AIM India's logic to Oman's scale: government leadership, public-private participation, mentor networks, challenge programs, and regional inclusion beyond Muscat.
-            </p>
-          </div>
-
-          <div class="mt-10 grid gap-6 lg:grid-cols-12">
-            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-4">
-              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Core architecture</p>
-              <div id="programGrid" class="mt-5 space-y-4"></div>
-            </div>
-
-            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-8">
-              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Rollout roadmap</p>
-              <div id="roadmapTrack" class="mt-6 grid gap-4 xl:grid-cols-4"></div>
-            </div>
-          </div>
-
-          <div class="mt-8 grid gap-6 lg:grid-cols-12">
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-ink p-6 text-paper lg:col-span-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-paper/70">School lab proposition</p>
-              <h3 class="mt-4 font-display text-4xl text-paper">Tafkeer Labs</h3>
-              <p class="mt-4 text-sm leading-7 text-paper/84">
-                Target Grades 5-12, equip a dedicated innovation room, blend Arabic and English instruction, and focus first on underserved governorates. A pilot of 50 government schools can scale to 500 labs before full national expansion.
-              </p>
-              <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div class="rounded-3xl border border-paper/12 bg-paper/8 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Govt school lab grant</p>
-                  <p class="mt-3 text-3xl font-display">OMR 10k-15k</p>
-                </div>
-                <div class="rounded-3xl border border-paper/12 bg-paper/8 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Phase 1 school target</p>
-                  <p class="mt-3 text-3xl font-display">500 labs</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6 lg:col-span-7">
-              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">How implementation could work</p>
-              <div class="mt-5 grid gap-4 md:grid-cols-2">
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Government schools</p>
-                  <ul class="mt-3 space-y-3 text-sm leading-7 text-ink/72">
-                    <li>Set up one 100 sq meter innovation room per selected school.</li>
-                    <li>Train two teachers as lab leads and assign one mentor for every five schools.</li>
-                    <li>Integrate tinkering into non-exam schedules instead of overloading the core syllabus.</li>
+              <div class="grid gap-5 lg:grid-cols-3" data-animate>
+                <div class="glass rounded-[1.9rem] border border-white/10 p-6">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                    <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <path d="M16 7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6Zm0 14c4.6 0 10 2.3 10 5.2V28H6v-1.8C6 23.3 11.4 21 16 21Z" fill="#d1ab62" />
+                    </svg>
+                  </div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Students</p>
+                  <ul class="mt-4 space-y-3 text-sm leading-7 text-pearl/70">
+                    <li>Higher-order thinking activities</li>
+                    <li>Visible skill growth and strengths</li>
+                    <li>Recognition from classroom to national level</li>
+                    <li>Confidence beyond exam-only signals</li>
                   </ul>
                 </div>
-                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
-                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Private schools</p>
-                  <ul class="mt-3 space-y-3 text-sm leading-7 text-ink/72">
-                    <li>Use a PPP cost-sharing model where schools co-invest and gain network access.</li>
-                    <li>Make participation conditional on opening lab access to a nearby government school.</li>
-                    <li>Use CBSE, British, IB, and American schools as early pilot anchors.</li>
+                <div class="glass rounded-[1.9rem] border border-white/10 p-6">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                    <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <path d="M8 8h16v14H8V8Zm3 3v8h10v-8H11Zm-1 14h12v2H10v-2Z" fill="#d2434d" />
+                    </svg>
+                  </div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Teachers</p>
+                  <ul class="mt-4 space-y-3 text-sm leading-7 text-pearl/70">
+                    <li>Foundational workshops and playbooks</li>
+                    <li>Classroom facilitation support</li>
+                    <li>Higher-order thinking recognition awards</li>
+                    <li>Governorate practitioner networks</li>
+                  </ul>
+                </div>
+                <div class="glass rounded-[1.9rem] border border-white/10 p-6">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                    <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <path d="M9 13a4 4 0 1 1 8 0 4 4 0 0 1-8 0Zm6 0a4 4 0 1 1 8 0 4 4 0 0 1-8 0ZM7 26v-1.3c0-2.5 3.4-4.7 7-4.7 1.7 0 3.5.5 4.8 1.3 1.3.8 2.2 2 2.2 3.4V26H7Z" fill="#0c6b5d" />
+                    </svg>
+                  </div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Parents</p>
+                  <ul class="mt-4 space-y-3 text-sm leading-7 text-pearl/70">
+                    <li>Orientation and future-skills awareness</li>
+                    <li>Term-wise child growth insight</li>
+                    <li>Simple home guidance beyond report cards</li>
+                    <li>Trust in development beyond marks</li>
                   </ul>
                 </div>
               </div>
+            </div>
 
-              <div class="mt-5 rounded-3xl border border-ink/10 bg-sand/45 p-5">
-                <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Why India is a natural partner</p>
-                <p class="mt-3 text-sm leading-7 text-ink/72">
-                  Oman already has 22 CBSE schools serving 48,000+ students, a large Indian expatriate professional base, and an existing India-Oman Science and Technology cooperation framework. That makes curriculum transfer, mentor recruitment, and pilot design materially easier.
-                </p>
-              </div>
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">OctaKidz reporting and parent insight model</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE on teacher development and school support</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2279" target="_blank" rel="noreferrer">MoE system and policy overview</a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="px-5 pb-16 pt-6 lg:px-8 lg:pb-24">
-        <div class="mx-auto max-w-7xl">
-          <div class="reveal rounded-[2.25rem] border border-ink/10 bg-gradient-to-br from-ink to-tide p-8 text-paper shadow-editorial lg:p-10">
-            <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-paper/65">Closing read</p>
-                <h2 class="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
-                  Oman does not need to copy AIM line-by-line. It needs to translate the logic into its own scale, language, and labor-market reality.
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <p class="eyebrow text-xs font-semibold text-gold">Governorate activation map</p>
+                    <div class="inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+                      <button id="modeCurrent" class="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-pearl" type="button">Today</button>
+                      <button id="modeProposed" class="rounded-full px-4 py-2 text-xs font-semibold text-pearl/65" type="button">With mission</button>
+                    </div>
+                  </div>
+                  <h2 class="mt-4 max-w-3xl font-display text-6xl leading-[0.92] text-pearl">
+                    From concentrated visibility to a nationwide school innovation network.
+                  </h2>
+                </div>
+
+                <div class="map-shell glass rounded-[2rem] border border-white/10 p-6 shadow-deck" data-animate>
+                  <div class="relative h-[430px] rounded-[1.5rem] border border-white/8 bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.06),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))]">
+                    <svg viewBox="0 0 620 400" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="rgba(209,171,98,0.22)" />
+                          <stop offset="50%" stop-color="rgba(255,255,255,0.05)" />
+                          <stop offset="100%" stop-color="rgba(12,107,93,0.18)" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M130 276c26-32 56-55 89-67l30-33 48-14 33-37 64-7 57-23 44 18-9 24 20 28-14 31-52 10-28 29-52 12-43 43-48-9-42 20-48-11-31 6-45-20-35 0-25-12Z"
+                        fill="url(#landGrad)"
+                        stroke="rgba(255,255,255,0.16)"
+                        stroke-width="1.2"
+                      />
+                      <path
+                        d="M524 58c14 1 25 10 27 22-13 1-25-2-34-9 1-7 3-10 7-13Z"
+                        fill="rgba(255,255,255,0.08)"
+                        stroke="rgba(255,255,255,0.16)"
+                      />
+                      <path d="M225 268c18-8 44-5 61 9" stroke="rgba(255,255,255,0.11)" stroke-width="1" stroke-dasharray="5 5" />
+                      <path d="M362 145c34 14 64 14 92 0" stroke="rgba(255,255,255,0.11)" stroke-width="1" stroke-dasharray="5 5" />
+                    </svg>
+
+                    <div id="marker-muscat" class="map-marker current is-active" style="left: 78%; top: 37%;">
+                      <button class="tone-primary" type="button" aria-label="Muscat"></button>
+                      <span>Muscat</span>
+                    </div>
+                    <div id="marker-north-batinah" class="map-marker current" style="left: 67%; top: 35%;">
+                      <button class="tone-anchor" type="button" aria-label="North Al Batinah"></button>
+                      <span>North Al Batinah</span>
+                    </div>
+                    <div id="marker-south-batinah" class="map-marker current" style="left: 60%; top: 39%;">
+                      <button class="tone-anchor" type="button" aria-label="South Al Batinah"></button>
+                      <span>South Al Batinah</span>
+                    </div>
+                    <div id="marker-dakhiliyah" class="map-marker current" style="left: 53%; top: 49%;">
+                      <button class="tone-growth" type="button" aria-label="Al Dakhiliyah"></button>
+                      <span>Al Dakhiliyah</span>
+                    </div>
+                    <div id="marker-north-sharqiyah" class="map-marker current" style="left: 70%; top: 48%;">
+                      <button class="tone-growth" type="button" aria-label="North Al Sharqiyah"></button>
+                      <span>North Al Sharqiyah</span>
+                    </div>
+                    <div id="marker-south-sharqiyah" class="map-marker current" style="left: 76%; top: 58%;">
+                      <button class="tone-growth" type="button" aria-label="South Al Sharqiyah"></button>
+                      <span>South Al Sharqiyah</span>
+                    </div>
+                    <div id="marker-dhofar" class="map-marker current" style="left: 25%; top: 66%;">
+                      <button class="tone-growth" type="button" aria-label="Dhofar"></button>
+                      <span>Dhofar</span>
+                    </div>
+                    <div id="marker-wusta" class="map-marker current" style="left: 45%; top: 61%;">
+                      <button class="tone-growth" type="button" aria-label="Al Wusta"></button>
+                      <span>Al Wusta</span>
+                    </div>
+                    <div id="marker-dhahirah" class="map-marker current" style="left: 41%; top: 39%;">
+                      <button class="tone-growth" type="button" aria-label="Al Dhahirah"></button>
+                      <span>Al Dhahirah</span>
+                    </div>
+                    <div id="marker-buraimi" class="map-marker current" style="left: 49%; top: 30%;">
+                      <button class="tone-growth" type="button" aria-label="Al Buraimi"></button>
+                      <span>Al Buraimi</span>
+                    </div>
+                    <div id="marker-musandam" class="map-marker current" style="left: 87%; top: 18%;">
+                      <button class="tone-growth" type="button" aria-label="Musandam"></button>
+                      <span>Musandam</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Live briefing panel</p>
+                  <h3 id="mapTitle" class="mt-3 font-display text-4xl text-pearl">Muscat</h3>
+                  <p id="mapArabic" class="mt-2 text-lg text-gold arabic-chip">مسقط</p>
+                  <p id="mapBody" class="mt-4 text-sm leading-7 text-pearl/70">
+                    Today, Muscat holds the largest concentration of private-school enrollment, making it the obvious flagship showcase zone.
+                  </p>
+                  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                      <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Current signal</p>
+                      <p id="mapMetricOne" class="mt-3 text-2xl font-semibold text-pearl">36.25% of private enrollments</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                      <p class="eyebrow text-[0.62rem] font-semibold text-pearl/42">Mission role</p>
+                      <p id="mapMetricTwo" class="mt-3 text-2xl font-semibold text-pearl">Flagship policy showcase</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">How to read the map</p>
+                  <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/72">
+                    <div class="flex items-center gap-3">
+                      <span class="legend-dot bg-ruby"></span>
+                      <span>Current concentration or flagship visibility</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="legend-dot bg-gold"></span>
+                      <span>Growth and opportunity zones</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="legend-dot bg-emerald"></span>
+                      <span>Cluster anchors for mixed public-private activation</span>
+                    </div>
+                  </div>
+                  <div class="mt-5 rounded-[1.3rem] border border-white/10 bg-white/5 p-4 text-sm leading-7 text-pearl/68">
+                    Proposed mode is explicitly a rollout concept, not measured future data. It shows how the mission could make every governorate visible inside one national reporting system.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://www.mordorintelligence.com/industry-reports/oman-private-k12-education-market" target="_blank" rel="noreferrer">Mordor Intelligence: private market concentration</a>
+              <a class="source-pill" href="https://www.middleeastbriefing.com/news/investing-in-omans-education-sector-a-growing-opportunity/" target="_blank" rel="noreferrer">Middle East Briefing: regional private-school density</a>
+              <a class="source-pill" href="https://home.moe.gov.om/?GetLang=en" target="_blank" rel="noreferrer">MoE school data and map portal</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="space-y-8">
+              <div class="max-w-4xl" data-animate>
+                <p class="eyebrow text-xs font-semibold text-gold">The six-month national engine</p>
+                <h2 class="mt-4 font-display text-6xl leading-[0.92] text-pearl">
+                  A mission becomes real when it runs in a repeatable cycle.
                 </h2>
-                <p class="mt-5 max-w-2xl text-sm leading-7 text-paper/84">
-                  The provided research suggests the country already has the policy ambition, central control, and public-private mechanisms to do it. What is missing is a visible, national, school-to-startup pipeline that turns education from a delivery system into an innovation engine.
+                <p class="mt-5 max-w-3xl text-lg leading-8 text-pearl/72">
+                  Ministries respond to systems, not one-off events. The strongest operating model is a six-month cycle that activates schools, equips teachers, informs parents, tracks growth, and culminates in district-to-national recognition.
                 </p>
               </div>
-              <div class="rounded-[1.8rem] border border-paper/12 bg-paper/8 p-6">
-                <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Source note</p>
-                <p class="mt-3 text-sm leading-7 text-paper/84">
-                  This page is built from the research pack you supplied, including Oman Ministry of Education, World Bank, TIMSS, Oman Observer, Times of Oman, Vision 2040, and AIM-related materials compiled through March 2026.
+
+              <div class="grid gap-4 lg:grid-cols-6" data-animate>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">01</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">School activation</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Onboarding, leadership sign-off, and school readiness.</p>
+                </div>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">02</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Teacher + parent launch</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Workshops, orientation sessions, and baseline visibility.</p>
+                </div>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">03</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Student activity cycle</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Screen-free and phygital work across structured themes.</p>
+                </div>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">04</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">AI-supported reporting</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Student, teacher, school, and cluster-level insight layers.</p>
+                </div>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">05</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">Cluster hackathons</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">School to wilayat to governorate challenge pathway.</p>
+                </div>
+                <div class="cycle-node glass rounded-[1.7rem] border border-white/10 p-5">
+                  <div class="cycle-badge flex items-center justify-center text-sm font-bold text-gold">06</div>
+                  <p class="mt-5 text-lg font-semibold text-pearl">National summit</p>
+                  <p class="mt-3 text-sm leading-7 text-pearl/68">Recognition, ministry review, and next-cycle refinement.</p>
+                </div>
+              </div>
+
+              <div class="grid gap-5 lg:grid-cols-[0.88fr_1.12fr]" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Why ministries like this format</p>
+                  <ul class="mt-4 space-y-3 text-sm leading-7 text-pearl/72">
+                    <li>It is measurable.</li>
+                    <li>It is repeatable.</li>
+                    <li>It creates regular media moments.</li>
+                    <li>It fits governorate-level coordination.</li>
+                    <li>It builds a real annual operating rhythm.</li>
+                  </ul>
+                </div>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Presentation phrase</p>
+                  <p class="mt-4 text-3xl leading-tight text-pearl/92">
+                    Every school a node. Every governorate a pipeline.
+                    <span class="block text-gold">Every six months, visible national momentum.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://octakidz.com/programs" target="_blank" rel="noreferrer">OctaKidz activity-cycle foundation</a>
+              <a class="source-pill" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">OctaKidz reporting cycles</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE teacher development and governorate support</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">What the ministry sees</p>
+                  <h2 class="mt-4 max-w-2xl font-display text-6xl leading-[0.92] text-pearl">
+                    The mission turns activity into visible national intelligence.
+                  </h2>
+                  <p class="mt-5 max-w-xl text-lg leading-8 text-pearl/72">
+                    The strongest ministry outcome is visibility: which schools are active, where teachers are engaged, which districts are improving, where girls and rural students are participating, and which talent clusters deserve investment.
+                  </p>
+                </div>
+
+                <div class="grid gap-4" data-animate>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <div class="flex items-center justify-between gap-4">
+                      <p class="text-sm font-semibold text-pearl">School participation visibility</p>
+                      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-pearl/45">From attendance to capability</span>
+                    </div>
+                    <div class="comparison-track mt-4 h-3">
+                      <div class="comparison-fill" style="width: 84%;"></div>
+                    </div>
+                    <p class="mt-3 text-sm leading-7 text-pearl/66">Track active schools, activity completion, and participation density by cycle.</p>
+                  </div>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <div class="flex items-center justify-between gap-4">
+                      <p class="text-sm font-semibold text-pearl">Teacher enablement visibility</p>
+                      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-pearl/45">Workshops + facilitation</span>
+                    </div>
+                    <div class="comparison-track mt-4 h-3">
+                      <div class="comparison-fill" style="width: 74%;"></div>
+                    </div>
+                    <p class="mt-3 text-sm leading-7 text-pearl/66">See which teacher clusters are enabling stronger student work and reflection.</p>
+                  </div>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <div class="flex items-center justify-between gap-4">
+                      <p class="text-sm font-semibold text-pearl">Governorate equity visibility</p>
+                      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-pearl/45">Not only Muscat</span>
+                    </div>
+                    <div class="comparison-track mt-4 h-3">
+                      <div class="comparison-fill" style="width: 88%;"></div>
+                    </div>
+                    <p class="mt-3 text-sm leading-7 text-pearl/66">Heat maps make hidden talent and under-supported regions visible at policy level.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid gap-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6 shadow-deck">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Recognition architecture</p>
+                  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Students</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">School badges, district talent recognition, governorate awards, national finalists.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Teachers</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Teacher excellence awards, classroom transformation awards, facilitator recognition.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Schools</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">School of the Cycle, Innovation-Ready School, Governorate Leader School.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Districts</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Strongest improving district, strongest public-school cluster, strongest inclusive cluster.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Economic read-through</p>
+                  <p class="mt-4 text-3xl leading-tight text-pearl/92">
+                    This is how public spending on education begins to show visible capability outcomes.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">MoE national school data baseline</a>
+              <a class="source-pill" href="https://home.moe.gov.om/?GetLang=en" target="_blank" rel="noreferrer">MoE open-data and school-map entry</a>
+              <a class="source-pill" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">OctaKidz reporting architecture</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="grid flex-1 items-center gap-12 lg:grid-cols-[1fr_1fr]">
+              <div class="space-y-8">
+                <div data-animate>
+                  <p class="eyebrow text-xs font-semibold text-gold">Stage-wise implementation</p>
+                  <h2 class="mt-4 max-w-2xl font-display text-6xl leading-[0.92] text-pearl">
+                    Start with a pilot.
+                    <span class="block text-gold">Build a national asset.</span>
+                  </h2>
+                  <p class="mt-5 max-w-xl text-lg leading-8 text-pearl/72">
+                    The most credible route is phased: representative pilots, district proof, ministry dashboards, then national identity. This keeps the proposal operationally believable while leaving room for state-scale ambition.
+                  </p>
+                </div>
+
+                <div class="grid gap-4" data-animate>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Phase 1</p>
+                    <h3 class="mt-3 text-xl font-semibold text-pearl">Pilot across representative schools</h3>
+                    <p class="mt-3 text-sm leading-7 text-pearl/68">Public + private mix, multiple governorates, baseline measures, first reporting outputs.</p>
+                  </div>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Phase 2</p>
+                    <h3 class="mt-3 text-xl font-semibold text-pearl">Structured cluster scale-up</h3>
+                    <p class="mt-3 text-sm leading-7 text-pearl/68">Teacher recognition, district reporting, governorate coordinators, first full hackathon cycle.</p>
+                  </div>
+                  <div class="glass rounded-[1.6rem] border border-white/10 p-5">
+                    <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Phase 3 + 4</p>
+                    <h3 class="mt-3 text-xl font-semibold text-pearl">National network and long-term dataset</h3>
+                    <p class="mt-3 text-sm leading-7 text-pearl/68">Annual recognition, talent clusters, school-to-innovation pathways, national capability intelligence over time.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-5" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6 shadow-deck">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">What OctaKidz can deliver in a pilot</p>
+                  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Pilot design</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">School selection logic, cluster strategy, and implementation playbook.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Teacher enablement</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Foundational workshops, facilitator guides, and practical classroom support.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">AI-supported reporting</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">Student growth insight, parent reports, and school-level dashboards.</p>
+                    </div>
+                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-5">
+                      <p class="text-sm font-semibold text-pearl">Recognition operations</p>
+                      <p class="mt-3 text-sm leading-7 text-pearl/68">District showcases, national summit design, and ministry-ready impact presentation.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-pearl/45">Closing ask</p>
+                  <p class="mt-4 text-3xl leading-tight text-pearl/92">
+                    Begin with a governorate-balanced pilot and build the first national dashboard of future makers.
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href="https://octakidz.com/contact-us"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="rounded-full bg-pearl px-5 py-3 text-sm font-semibold text-night transition hover:bg-gold"
+                    >
+                      Contact OctaKidz
+                    </a>
+                    <a
+                      href="./audit-story.html"
+                      class="rounded-full border border-white/12 px-5 py-3 text-sm font-semibold text-pearl/80 transition hover:border-gold/50 hover:text-pearl"
+                    >
+                      Open detailed research
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://octakidz.com/contact-us" target="_blank" rel="noreferrer">OctaKidz contact and collaboration</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE implementation and governorate support context</a>
+              <a class="source-pill" href="https://www.oman2040.om/?lang=en" target="_blank" rel="noreferrer">Vision 2040 strategic umbrella</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="max-w-5xl space-y-8">
+              <div data-animate>
+                <p class="eyebrow text-xs font-semibold text-gold">Evidence desk</p>
+                <h2 class="mt-4 font-display text-6xl leading-[0.92] text-pearl">Reference links for ministry quoting and validation.</h2>
+                <p class="mt-5 max-w-3xl text-lg leading-8 text-pearl/72">
+                  This page blends current public data with proposal architecture. Whenever a figure is current, it is date-stamped and linked. Whenever a section is proposed, it is presented explicitly as mission design.
+                </p>
+              </div>
+
+              <div class="grid gap-5 lg:grid-cols-3" data-animate>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">System scale</p>
+                  <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/75">
+                    <a class="block hover:text-pearl" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">MoE 2023/24 school-year statistics</a>
+                    <a class="block hover:text-pearl" href="https://main.moe.gov.om/en/topics/0/show/2604" target="_blank" rel="noreferrer">MoE 2025 accomplishments and future-skills update</a>
+                    <a class="block hover:text-pearl" href="https://home.moe.gov.om/?GetLang=en" target="_blank" rel="noreferrer">MoE open data and school map portal</a>
+                  </div>
+                </div>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Economy and youth</p>
+                  <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/75">
+                    <a class="block hover:text-pearl" href="https://www.unicef.org/oman/adolescent-and-youth-development" target="_blank" rel="noreferrer">UNICEF Oman adolescent and youth development</a>
+                    <a class="block hover:text-pearl" href="https://www.unicef.org/executiveboard/media/32571/file/2025-PL22-Oman-CPD-EN-ODS.PDF" target="_blank" rel="noreferrer">UNICEF 2025 country programme document</a>
+                    <a class="block hover:text-pearl" href="https://www.omaninfo.om/images/library/file/Book171800.pdf" target="_blank" rel="noreferrer">OmanInfo summary citing IMF labor-market pressure</a>
+                  </div>
+                </div>
+                <div class="glass rounded-[2rem] border border-white/10 p-6">
+                  <p class="eyebrow text-[0.62rem] font-semibold text-gold">Vision and delivery</p>
+                  <div class="mt-4 space-y-3 text-sm leading-7 text-pearl/75">
+                    <a class="block hover:text-pearl" href="https://www.oman2040.om/?lang=en" target="_blank" rel="noreferrer">Oman Vision 2040 official portal</a>
+                    <a class="block hover:text-pearl" href="https://www.oman2040.om/faq?lang=en" target="_blank" rel="noreferrer">Vision 2040 priorities and pillars</a>
+                    <a class="block hover:text-pearl" href="https://octakidz.com/programs" target="_blank" rel="noreferrer">OctaKidz programs and structure</a>
+                    <a class="block hover:text-pearl" href="https://octakidz.com/ai-reporting" target="_blank" rel="noreferrer">OctaKidz AI reporting</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass rounded-[2rem] border border-white/10 p-6" data-animate>
+                <p class="eyebrow text-[0.62rem] font-semibold text-ruby">Final line</p>
+                <p class="mt-4 max-w-4xl text-4xl leading-tight text-pearl/92">
+                  This mission gives Oman a way to discover, develop, measure, and celebrate higher-order thinkers across the national school system while empowering students, teachers, and parents together in service of Vision 2040.
                 </p>
               </div>
             </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <a class="source-pill" href="https://octakidz.com/about-us" target="_blank" rel="noreferrer">About OctaKidz</a>
+              <a class="source-pill" href="https://www.oman2040.om/?lang=en" target="_blank" rel="noreferrer">Oman Vision 2040</a>
+              <a class="source-pill" href="https://main.moe.gov.om/en/topics/0/show/2199" target="_blank" rel="noreferrer">MoE official statistics</a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
     <script>
-      const historyMilestones = [
-        {
-          year: "Pre-1970",
-          title: "Education was limited and mostly religious.",
-          body: "Before the modern state-led education push, formal schooling was scarce and centered around Quranic and mosque-based learning focused on Arabic, Islam, and basic mathematics.",
-          stat: "Only 3 formal schools by 1970",
-        },
-        {
-          year: "1970s-1980s",
-          title: "Rapid expansion under Sultan Qaboos changed the baseline.",
-          body: "A national education program quickly expanded access. By the late 1980s, the system had reached roughly 700 schools and around 275,000 students.",
-          stat: "~700 schools, ~275k students",
-        },
-        {
-          year: "1997-1998",
-          title: "Basic Education reform reorganized the school ladder.",
-          body: "Oman introduced a unified Basic Education structure to replace the older General Education system, setting the basis for the 4 + 6 + 2 model still visible today.",
-          stat: "313,516 students in 411 primary schools in 1998",
-        },
-        {
-          year: "2006-2007",
-          title: "National scale moved past the half-million student mark.",
-          body: "Government schools alone reached about 560,000 students in 1,053 public schools, while private schooling remained comparatively small but growing.",
-          stat: "~560k public students",
-        },
-        {
-          year: "2023",
-          title: "The system became both large and more diverse.",
-          body: "Across all types, Oman reported 898,073 students, 2,133 schools, and 72,845 teachers, showing both strong scale and a broadening private market.",
-          stat: "2,133 schools, 898,073 students",
-        },
-        {
-          year: "2024-2026",
-          title: "The conversation shifted from access to quality and future readiness.",
-          body: "Royal Decree 31/2023 tightened compulsory education expectations while Vision 2040, digital learning, and AI literacy initiatives raised expectations for the next phase of reform.",
-          stat: "Vision 2040, AI literacy, stricter schooling law",
-        },
-      ];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const deckTrack = document.getElementById("deckTrack");
+      const dotNav = document.getElementById("dotNav");
+      const prevButton = document.getElementById("prevButton");
+      const nextButton = document.getElementById("nextButton");
+      const slideIndicator = document.getElementById("slideIndicator");
+      const loadingScreen = document.getElementById("loadingScreen");
+      const sourceModal = document.getElementById("sourceModal");
+      const openSources = document.getElementById("openSources");
+      const closeSources = document.getElementById("closeSources");
+      const desktopQuery = window.matchMedia("(min-width: 1024px)");
+      const isSourceModalOpen = () => sourceModal.classList.contains("flex");
 
-      const boards = [
-        {
-          name: "Oman National Curriculum",
-          accent: "text-ember",
-          type: "Government",
-          audience: "Mainly Omani nationals",
-          note: "The Ministry of Education curriculum dominates the public system and defines the country's core school pathway.",
-        },
-        {
-          name: "CBSE",
-          accent: "text-tide",
-          type: "Indian",
-          audience: "Indian expatriate families",
-          note: "22 Indian schools serve 48,000+ students, creating a strong bridge for STEM, exam prep, and India-Oman collaboration.",
-        },
-        {
-          name: "Cambridge / IGCSE / A-Level",
-          accent: "text-moss",
-          type: "British",
-          audience: "Multi-national private market",
-          note: "The British track leads Oman's private K-12 market and is often seen as the premium academic pathway.",
-        },
-        {
-          name: "International Baccalaureate",
-          accent: "text-ember",
-          type: "International",
-          audience: "Premium international segment",
-          note: "IB schools are fewer but influential, especially for globally mobile families and inquiry-based learning models.",
-        },
-        {
-          name: "American Curriculum",
-          accent: "text-tide",
-          type: "American",
-          audience: "US and international families",
-          note: "Often concentrated in higher-end private schools with strong extracurricular and STEM positioning.",
-        },
-        {
-          name: "Pakistani Curriculum",
-          accent: "text-moss",
-          type: "Pakistani",
-          audience: "Pakistani expatriate families",
-          note: "A community-specific option that broadens the private sector beyond the dominant British and Indian offerings.",
-        },
-        {
-          name: "French Curriculum",
-          accent: "text-ember",
-          type: "French",
-          audience: "French expatriate families",
-          note: "A niche but important international option in Muscat's expatriate education market.",
-        },
-        {
-          name: "Sri Lankan Curriculum",
-          accent: "text-tide",
-          type: "Sri Lankan",
-          audience: "Sri Lankan expatriate families",
-          note: "Another specialized expatriate pathway that reflects the diversity of Oman's private education base.",
-        },
-      ];
+      const deckState = {
+        active: 0,
+        wheelLocked: false,
+        deckMode: desktopQuery.matches,
+      };
 
-      const reasons = [
-        "Youth unemployment remains high while 550,000+ Omanis are expected to enter the workforce by 2032.",
-        "Vision 2040 depends on a knowledge-based, post-oil economy with stronger innovation capacity.",
-        "Rote learning still dominates many classrooms, weakening analytical and problem-solving skills.",
-        "Government schools still lack a national tinkering or innovation lab network at scale.",
-        "Most students are in public schools, so innovation access cannot rely on private institutions alone.",
-        "A stronger school pipeline is needed to feed Oman's startup and research ecosystem.",
-        "Rural and underserved governorates need inclusion, not only Muscat-centered investment.",
-        "Existing digital initiatives need a hands-on layer: robotics, AI, prototyping, and design thinking.",
-        "The private sector continues to report skill mismatches in communication, teamwork, and work readiness.",
-        "India-Oman science and technology cooperation already exists, giving Oman a ready external partner.",
-      ];
+      const updateIndicator = () => {
+        slideIndicator.textContent = `${String(deckState.active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      };
 
-      const challenges = [
-        {
-          title: "Rote-led pedagogy",
-          body: "Students are often assessed for memory more than experimentation, which makes design thinking and inquiry-based learning harder to scale.",
-        },
-        {
-          title: "STEM infrastructure gaps",
-          body: "Schools outside major urban centers often lack labs, digital tools, and up-to-date teacher support for technology-heavy instruction.",
-        },
-        {
-          title: "Teacher upskilling needs",
-          body: "Training exists, but there is still a gap in modern STEM pedagogy, prototyping methods, and innovation mentoring.",
-        },
-        {
-          title: "Urban-rural imbalance",
-          body: "Muscat leads on premium schools and private investment, while interior and remote regions remain more constrained.",
-        },
-        {
-          title: "Weak innovation pipeline",
-          body: "Schooling, higher education, and startup support are improving, but they are not yet connected as one national innovation funnel.",
-        },
-        {
-          title: "Labor-market misalignment",
-          body: "Employers still report deficits in critical thinking, teamwork, communication, and practical readiness.",
-        },
-      ];
+      const buildDots = () => {
+        dotNav.innerHTML = slides
+          .map(
+            (_, index) => `
+              <button class="deck-dot ${index === 0 ? "active" : ""}" data-dot="${index}" type="button" aria-label="Go to slide ${index + 1}"></button>
+            `
+          )
+          .join("");
+      };
 
-      const programs = [
-        {
-          name: "Tafkeer Labs",
-          body: "School-level tinkering labs for Grades 5-12 in both government and private schools, with Arabic-friendly STEM and design-thinking modules.",
+      const animateSlide = (index) => {
+        const targets = slides[index].querySelectorAll("[data-animate]");
+        gsap.killTweensOf(targets);
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.88, stagger: 0.08, ease: "power3.out" }
+        );
+      };
+
+      const syncDots = () => {
+        document.querySelectorAll(".deck-dot").forEach((dot) => {
+          dot.classList.toggle("active", Number(dot.dataset.dot) === deckState.active);
+        });
+      };
+
+      const applyDeckMode = () => {
+        deckState.deckMode = desktopQuery.matches;
+        document.body.classList.toggle("deck-mode", deckState.deckMode);
+        if (!deckState.deckMode) {
+          deckTrack.style.transform = "none";
+          slides.forEach((slide) => slide.classList.add("is-active"));
+          return;
+        }
+        goToSlide(deckState.active, false);
+      };
+
+      const goToSlide = (index, animate = true) => {
+        const bounded = Math.max(0, Math.min(slides.length - 1, index));
+        deckState.active = bounded;
+        updateIndicator();
+        syncDots();
+        if (!deckState.deckMode) return;
+        deckTrack.style.transform = `translate3d(-${bounded * 100}vw, 0, 0)`;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("is-active", slideIndex === bounded);
+        });
+        if (animate) animateSlide(bounded);
+      };
+
+      const nextSlide = () => {
+        if (deckState.active < slides.length - 1) goToSlide(deckState.active + 1);
+      };
+
+      const prevSlide = () => {
+        if (deckState.active > 0) goToSlide(deckState.active - 1);
+      };
+
+      buildDots();
+      updateIndicator();
+
+      dotNav.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-dot]");
+        if (!target) return;
+        goToSlide(Number(target.dataset.dot));
+      });
+
+      prevButton.addEventListener("click", prevSlide);
+      nextButton.addEventListener("click", nextSlide);
+
+      window.addEventListener("keydown", (event) => {
+        if (!deckState.deckMode || isSourceModalOpen()) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+          event.preventDefault();
+          nextSlide();
+        }
+        if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          prevSlide();
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          goToSlide(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          goToSlide(slides.length - 1);
+        }
+        if (event.key.toLowerCase() === "s") {
+          event.preventDefault();
+          sourceModal.classList.remove("hidden");
+          sourceModal.classList.add("flex");
+        }
+      });
+
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (!deckState.deckMode || deckState.wheelLocked || isSourceModalOpen()) return;
+          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          if (Math.abs(delta) < 28) return;
+          deckState.wheelLocked = true;
+          if (delta > 0) nextSlide();
+          if (delta < 0) prevSlide();
+          window.setTimeout(() => {
+            deckState.wheelLocked = false;
+          }, 850);
         },
-        {
-          name: "Oman Incubation Centres",
-          body: "University and institutional incubation hubs focused on sectors such as energy, tourism, fisheries, AI, and HealthTech.",
-        },
-        {
-          name: "Community Innovation Centres",
-          body: "Grassroots innovation nodes in underserved wilayats for local problem-solving in water, agriculture, fisheries, and tourism.",
-        },
-        {
-          name: "Oman New Challenges",
-          body: "Challenge grants for startups and innovators to solve ministry-defined national problems with a first-buyer procurement model.",
-        },
-        {
-          name: "Mentor of Change Oman",
-          body: "A volunteer mentor network drawn from industry, academia, startups, and the expatriate technology community.",
-        },
-      ];
+        { passive: true }
+      );
 
-      const roadmap = [
-        {
-          phase: "Phase 0",
-          years: "0-6 months",
-          title: "Design and policy setup",
-          body: "Create the OIM office, define the policy framework, and sign a knowledge-transfer MOU with India-based innovation partners.",
-        },
-        {
-          phase: "Phase 1",
-          years: "Years 1-2",
-          title: "Pilot across selected governorates",
-          body: "Launch 50 government-school labs, 3 incubation centers, 1 community innovation center, and 2 national challenges.",
-        },
-        {
-          phase: "Phase 2",
-          years: "Years 3-5",
-          title: "Scale nationally",
-          body: "Reach all 11 governorates with 500 labs, 10 incubation centers, 5 community innovation centers, and a deeper mentor network.",
-        },
-        {
-          phase: "Phase 3",
-          years: "Years 6-10",
-          title: "Expand to full ecosystem mode",
-          body: "Bring private schools fully into the network, create international linkages, and align the mission tightly to Vision 2040 outcomes.",
-        },
-      ];
+      let touchStartX = 0;
+      window.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      });
+      window.addEventListener("touchend", (event) => {
+        if (!deckState.deckMode) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) < 50) return;
+        if (deltaX < 0) nextSlide();
+        if (deltaX > 0) prevSlide();
+      });
 
-      const historyTimeline = document.getElementById("historyTimeline");
-      const boardGrid = document.getElementById("boardGrid");
-      const reasonGrid = document.getElementById("reasonGrid");
-      const challengeGrid = document.getElementById("challengeGrid");
-      const programGrid = document.getElementById("programGrid");
-      const roadmapTrack = document.getElementById("roadmapTrack");
+      desktopQuery.addEventListener("change", applyDeckMode);
+      applyDeckMode();
+      animateSlide(0);
 
-      historyTimeline.innerHTML = historyMilestones
-        .map(
-          (item) => `
-            <article class="timeline-card relative rounded-[2rem] border border-ink/10 bg-white/75 p-6 shadow-sm reveal">
-              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-tide">${item.year}</p>
-              <h3 class="mt-3 font-display text-3xl leading-tight text-ink">${item.title}</h3>
-              <p class="mt-4 text-sm leading-7 text-ink/72">${item.body}</p>
-              <div class="mt-4 inline-flex rounded-full bg-sand/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink/72">
-                ${item.stat}
-              </div>
-            </article>
-          `
-        )
-        .join("");
+      openSources.addEventListener("click", () => {
+        sourceModal.classList.remove("hidden");
+        sourceModal.classList.add("flex");
+      });
+      closeSources.addEventListener("click", () => {
+        sourceModal.classList.add("hidden");
+        sourceModal.classList.remove("flex");
+      });
+      sourceModal.addEventListener("click", (event) => {
+        if (event.target === sourceModal) {
+          sourceModal.classList.add("hidden");
+          sourceModal.classList.remove("flex");
+        }
+      });
 
-      boardGrid.innerHTML = boards
-        .map(
-          (item) => `
-            <article class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6 transition hover:-translate-y-1 hover:shadow-editorial">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] ${item.accent}">${item.type}</p>
-              <h3 class="mt-3 font-display text-3xl leading-tight">${item.name}</h3>
-              <p class="mt-4 text-sm font-medium text-ink/72">${item.audience}</p>
-              <p class="mt-3 text-sm leading-7 text-ink/72">${item.note}</p>
-            </article>
-          `
-        )
-        .join("");
+      window.addEventListener("load", () => {
+        gsap.to(loadingScreen, {
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.4,
+          ease: "power2.out",
+          onComplete: () => {
+            loadingScreen.remove();
+          },
+        });
+      });
 
-      reasonGrid.innerHTML = reasons
-        .map(
-          (item, index) => `
-            <article class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
-              <div class="flex items-start gap-4">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ember/12 text-sm font-semibold text-ember">
-                  ${String(index + 1).padStart(2, "0")}
-                </div>
-                <p class="text-sm leading-7 text-ink/76">${item}</p>
-              </div>
-            </article>
-          `
-        )
-        .join("");
+      Chart.defaults.color = "rgba(250, 244, 234, 0.8)";
+      Chart.defaults.borderColor = "rgba(255, 255, 255, 0.08)";
 
-      challengeGrid.innerHTML = challenges
-        .map(
-          (item) => `
-            <article class="reveal rounded-[1.7rem] border border-ink/10 bg-white/80 p-5">
-              <h3 class="text-lg font-semibold text-ink">${item.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
-            </article>
-          `
-        )
-        .join("");
-
-      programGrid.innerHTML = programs
-        .map(
-          (item) => `
-            <article class="rounded-[1.6rem] border border-ink/10 bg-white/80 p-5">
-              <h3 class="text-lg font-semibold">${item.name}</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
-            </article>
-          `
-        )
-        .join("");
-
-      roadmapTrack.innerHTML = roadmap
-        .map(
-          (item) => `
-            <article class="roadmap-card rounded-[1.8rem] border border-ink/10 bg-white/80 p-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">${item.phase}</p>
-              <p class="mt-2 text-sm font-medium text-ink/60">${item.years}</p>
-              <h3 class="mt-3 font-display text-2xl leading-tight">${item.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
-            </article>
-          `
-        )
-        .join("");
-
-      const makeGridColor = (alpha) => `rgba(16, 32, 43, ${alpha})`;
-      const labelColor = "rgba(16, 32, 43, 0.72)";
-
-      new Chart(document.getElementById("growthChart"), {
-        type: "line",
+      new Chart(document.getElementById("pressureChart"), {
+        type: "bar",
         data: {
-          labels: ["1970", "Late 1980s", "1998", "2006-07", "2023"],
+          labels: ["Omanis reaching working age by 2032", "Jobs needed for nationals by 2032"],
           datasets: [
             {
-              label: "Schools",
-              data: [3, 700, 411, 1053, 2133],
-              borderColor: "#c86f40",
-              backgroundColor: "rgba(200, 111, 64, 0.18)",
-              fill: true,
-              tension: 0.35,
-              yAxisID: "y",
-            },
-            {
-              label: "Students",
-              data: [900, 275000, 313516, 580000, 898073],
-              borderColor: "#1a5e63",
-              backgroundColor: "rgba(26, 94, 99, 0.12)",
-              tension: 0.35,
-              yAxisID: "y1",
+              label: "People",
+              data: [550000, 220000],
+              backgroundColor: ["rgba(209, 171, 98, 0.82)", "rgba(12, 107, 93, 0.78)"],
+              borderRadius: 18,
+              borderSkipped: false,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: {
-            mode: "index",
-            intersect: false,
-          },
           plugins: {
-            legend: {
-              labels: {
-                color: labelColor,
-                usePointStyle: true,
-              },
-            },
+            legend: { display: false },
             tooltip: {
-              backgroundColor: "rgba(16, 32, 43, 0.92)",
+              backgroundColor: "rgba(8, 17, 29, 0.95)",
               padding: 12,
+              callbacks: {
+                label: (ctx) => ctx.raw.toLocaleString(),
+              },
             },
           },
           scales: {
             x: {
-              grid: { color: "rgba(16, 32, 43, 0.05)" },
-              ticks: { color: labelColor },
+              grid: { display: false },
+              ticks: {
+                color: "rgba(250, 244, 234, 0.78)",
+                font: { size: 11, weight: "600" },
+              },
             },
             y: {
-              position: "left",
-              grid: { color: makeGridColor(0.06) },
-              ticks: { color: labelColor },
-            },
-            y1: {
-              position: "right",
-              grid: { drawOnChartArea: false },
               ticks: {
-                color: labelColor,
-                callback: (value) => {
-                  if (value >= 1000000) return `${value / 1000000}M`;
-                  if (value >= 1000) return `${value / 1000}k`;
-                  return value;
-                },
+                callback: (value) => `${Number(value / 1000)}k`,
               },
             },
           },
         },
       });
 
-      new Chart(document.getElementById("schoolMixChart"), {
+      new Chart(document.getElementById("publicShareChart"), {
         type: "doughnut",
         data: {
-          labels: ["Government schools", "Private schools"],
+          labels: ["Public-school majority", "Private-school share"],
           datasets: [
             {
-              data: [1269, 864],
-              backgroundColor: ["#1a5e63", "#c86f40"],
+              data: [77, 23],
+              backgroundColor: ["rgba(210, 67, 77, 0.86)", "rgba(12, 107, 93, 0.8)"],
               borderWidth: 0,
-              hoverOffset: 6,
             },
           ],
         },
@@ -945,88 +1724,231 @@
             legend: {
               position: "bottom",
               labels: {
-                color: labelColor,
+                color: "rgba(250, 244, 234, 0.8)",
                 usePointStyle: true,
                 padding: 18,
               },
             },
             tooltip: {
-              backgroundColor: "rgba(16, 32, 43, 0.92)",
+              backgroundColor: "rgba(8, 17, 29, 0.95)",
               padding: 12,
-            },
-          },
-        },
-      });
-
-      new Chart(document.getElementById("stageChart"), {
-        type: "bar",
-        data: {
-          labels: ["Grades 1-4", "Grades 5-8", "Grades 9-12"],
-          datasets: [
-            {
-              label: "Students",
-              data: [304913, 261804, 120101],
-              backgroundColor: ["#c86f40", "#1a5e63", "#6f7d52"],
-              borderRadius: 16,
-              borderSkipped: false,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: false,
-            },
-            tooltip: {
-              backgroundColor: "rgba(16, 32, 43, 0.92)",
-              padding: 12,
-            },
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { color: labelColor },
-            },
-            y: {
-              grid: { color: makeGridColor(0.06) },
-              ticks: {
-                color: labelColor,
-                callback: (value) => `${value / 1000}k`,
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${ctx.raw}%`,
               },
             },
           },
         },
       });
 
-      const reveals = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
+      const governorateData = {
+        current: {
+          muscat: {
+            title: "Muscat",
+            arabic: "مسقط",
+            body: "Today, Muscat holds the largest concentration of private-school enrollment, making it the natural flagship showcase zone for a launch.",
+            metricOne: "36.25% of private enrollments",
+            metricTwo: "Flagship policy showcase",
+          },
+          "north-batinah": {
+            title: "North Al Batinah",
+            arabic: "شمال الباطنة",
+            body: "North Al Batinah stands out as a strong anchor outside the capital, with meaningful private-school density and industrial logic for cluster pilots.",
+            metricOne: "212 private schools in 2024/25",
+            metricTwo: "Mixed public-private cluster anchor",
+          },
+          "south-batinah": {
+            title: "South Al Batinah",
+            arabic: "جنوب الباطنة",
+            body: "South Al Batinah strengthens the coastal corridor and offers a practical bridge between flagship visibility and wider regional rollout.",
+            metricOne: "Adjacent to Batinah cluster momentum",
+            metricTwo: "Strong rollout bridge",
+          },
+          dakhiliyah: {
+            title: "Al Dakhiliyah",
+            arabic: "الداخلية",
+            body: "A mission should use this region to connect school innovation with university and skills pathways beyond the capital.",
+            metricOne: "Regional talent-discovery potential",
+            metricTwo: "Education bridge zone",
+          },
+          "north-sharqiyah": {
+            title: "North Al Sharqiyah",
+            arabic: "شمال الشرقية",
+            body: "This zone helps prove the mission can move beyond flagship schools and still generate visible participation and community relevance.",
+            metricOne: "Governorate inclusion priority",
+            metricTwo: "Public-school visibility opportunity",
+          },
+          "south-sharqiyah": {
+            title: "South Al Sharqiyah",
+            arabic: "جنوب الشرقية",
+            body: "A strong mission shows coastal and non-capital regions contributing to future-ready human capability, not only receiving it.",
+            metricOne: "Community-linked problem themes",
+            metricTwo: "Future makers beyond the capital",
+          },
+          dhofar: {
+            title: "Dhofar",
+            arabic: "ظفار",
+            body: "Dhofar is strategically important because it is among the fastest-growing governorates in the private K-12 market, making it central to the national story.",
+            metricOne: "Fastest-growing private K-12 market",
+            metricTwo: "Proof the mission is truly national",
+          },
+          wusta: {
+            title: "Al Wusta",
+            arabic: "الوسطى",
+            body: "A national mission becomes more credible when remote and low-density zones are visibly included in the map, dashboard, and recognition system.",
+            metricOne: "Equity and reach signal",
+            metricTwo: "Inclusion priority zone",
+          },
+          dhahirah: {
+            title: "Al Dhahirah",
+            arabic: "الظاهرة",
+            body: "This cluster helps demonstrate that capability-building is not restricted to high-density educational markets.",
+            metricOne: "Governorate discovery zone",
+            metricTwo: "Talent visibility opportunity",
+          },
+          buraimi: {
+            title: "Al Buraimi",
+            arabic: "البريمي",
+            body: "A border-facing region that strengthens the story of balanced national reach and local talent discovery.",
+            metricOne: "Regional activation zone",
+            metricTwo: "Pilot-wave candidate",
+          },
+          musandam: {
+            title: "Musandam",
+            arabic: "مسندم",
+            body: "Visible inclusion here would send a powerful message that the mission is designed for full national geography, not only dense urban belts.",
+            metricOne: "Remote visibility signal",
+            metricTwo: "Equity-first message",
+          },
         },
-        {
-          threshold: 0.18,
-        }
-      );
-
-      reveals.forEach((item) => observer.observe(item));
-
-      const progress = document.getElementById("scroll-progress");
-      const setProgress = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
-        progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+        proposed: {
+          muscat: {
+            title: "Muscat",
+            arabic: "مسقط",
+            body: "With the mission active, Muscat becomes the flagship demonstration zone while also lending mentors, judging capacity, and cross-school visibility to the wider network.",
+            metricOne: "Wave 1 flagship",
+            metricTwo: "Policy and showcase hub",
+          },
+          "north-batinah": {
+            title: "North Al Batinah",
+            arabic: "شمال الباطنة",
+            body: "In rollout mode, North Al Batinah becomes the most compelling non-capital cluster: dense enough to scale, practical enough to replicate.",
+            metricOne: "Wave 1 cluster anchor",
+            metricTwo: "Public-private pilot bridge",
+          },
+          "south-batinah": {
+            title: "South Al Batinah",
+            arabic: "جنوب الباطنة",
+            body: "This corridor can serve as an operational expansion belt linking flagship pilots with second-wave school participation.",
+            metricOne: "Wave 2 expansion belt",
+            metricTwo: "Teacher-network growth zone",
+          },
+          dakhiliyah: {
+            title: "Al Dakhiliyah",
+            arabic: "الداخلية",
+            body: "The mission can position Al Dakhiliyah as a future higher-order thinking cluster tied to regional institutions and future talent pathways.",
+            metricOne: "Wave 2 academic bridge",
+            metricTwo: "School-to-pathway node",
+          },
+          "north-sharqiyah": {
+            title: "North Al Sharqiyah",
+            arabic: "شمال الشرقية",
+            body: "The mission turns this governorate from a participation blind spot into a visible contributor with district-level reporting and recognition.",
+            metricOne: "Wave 2 public-school cluster",
+            metricTwo: "Dashboard visibility boost",
+          },
+          "south-sharqiyah": {
+            title: "South Al Sharqiyah",
+            arabic: "جنوب الشرقية",
+            body: "Here the mission can connect local problem-solving themes to stronger school-to-community innovation culture.",
+            metricOne: "Wave 2 challenge themes",
+            metricTwo: "Community innovation signal",
+          },
+          dhofar: {
+            title: "Dhofar",
+            arabic: "ظفار",
+            body: "With the mission active, Dhofar becomes the strongest proof that governorate-level growth can be converted into visible innovation capacity.",
+            metricOne: "Wave 1 national proof point",
+            metricTwo: "Growth-zone showcase",
+          },
+          wusta: {
+            title: "Al Wusta",
+            arabic: "الوسطى",
+            body: "Mission rollout here proves that the dashboard is national by design and equity is part of the architecture, not an afterthought.",
+            metricOne: "Wave 3 inclusion node",
+            metricTwo: "Equity-first activation",
+          },
+          dhahirah: {
+            title: "Al Dhahirah",
+            arabic: "الظاهرة",
+            body: "A proposed activation wave here strengthens the narrative of distributed talent and wider national participation.",
+            metricOne: "Wave 3 discovery node",
+            metricTwo: "Hidden-talent cluster",
+          },
+          buraimi: {
+            title: "Al Buraimi",
+            arabic: "البريمي",
+            body: "Activation here signals that the mission has a fully national mindset and a real public-system ambition.",
+            metricOne: "Wave 3 inclusion zone",
+            metricTwo: "Governorate participation signal",
+          },
+          musandam: {
+            title: "Musandam",
+            arabic: "مسندم",
+            body: "Including Musandam in the mission map makes the message unmistakable: every governorate matters to Vision 2040.",
+            metricOne: "Wave 3 national reach",
+            metricTwo: "Full-geography proof",
+          },
+        },
       };
 
-      setProgress();
-      window.addEventListener("scroll", setProgress, { passive: true });
-      window.addEventListener("resize", setProgress);
+      let mapMode = "current";
+      const markers = Array.from(document.querySelectorAll(".map-marker"));
+      const mapTitle = document.getElementById("mapTitle");
+      const mapArabic = document.getElementById("mapArabic");
+      const mapBody = document.getElementById("mapBody");
+      const mapMetricOne = document.getElementById("mapMetricOne");
+      const mapMetricTwo = document.getElementById("mapMetricTwo");
+      const modeCurrent = document.getElementById("modeCurrent");
+      const modeProposed = document.getElementById("modeProposed");
+
+      const readMarkerId = (marker) => marker.id.replace("marker-", "");
+
+      const updateMapCard = (key) => {
+        const payload = governorateData[mapMode][key];
+        mapTitle.textContent = payload.title;
+        mapArabic.textContent = payload.arabic;
+        mapBody.textContent = payload.body;
+        mapMetricOne.textContent = payload.metricOne;
+        mapMetricTwo.textContent = payload.metricTwo;
+        markers.forEach((marker) => {
+          marker.classList.toggle("is-active", readMarkerId(marker) === key);
+        });
+      };
+
+      const setMapMode = (mode) => {
+        mapMode = mode;
+        markers.forEach((marker) => {
+          marker.classList.toggle("current", mode === "current");
+          marker.classList.toggle("proposed", mode === "proposed");
+        });
+        modeCurrent.classList.toggle("bg-white/10", mode === "current");
+        modeCurrent.classList.toggle("text-pearl", mode === "current");
+        modeCurrent.classList.toggle("text-pearl/65", mode !== "current");
+        modeProposed.classList.toggle("bg-white/10", mode === "proposed");
+        modeProposed.classList.toggle("text-pearl", mode === "proposed");
+        modeProposed.classList.toggle("text-pearl/65", mode !== "proposed");
+        updateMapCard(readMarkerId(document.querySelector(".map-marker.is-active")) || "muscat");
+      };
+
+      markers.forEach((marker) => {
+        const key = readMarkerId(marker);
+        marker.addEventListener("mouseenter", () => updateMapCard(key));
+        marker.addEventListener("click", () => updateMapCard(key));
+      });
+
+      modeCurrent.addEventListener("click", () => setMapMode("current"));
+      modeProposed.addEventListener("click", () => setMapMode("proposed"));
+      setMapMode("current");
     </script>
   </body>
 </html>

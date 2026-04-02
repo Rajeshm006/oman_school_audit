@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oman Education Story | History, Boards, and an AIM-Style Innovation Mission</title>
+    <meta
+      name="description"
+      content="A responsive, single-file storytelling page about Oman's education system, its historical growth, boards, governance model, and a proposed AIM-style innovation mission."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&amp;family=Sora:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#10202b",
+              tide: "#1a5e63",
+              ember: "#c86f40",
+              sand: "#efe2cf",
+              dune: "#dbc3a0",
+              moss: "#6f7d52",
+              paper: "#fbf8f2",
+              slatewarm: "#6a6f73",
+            },
+            fontFamily: {
+              sans: ["Sora", "sans-serif"],
+              display: ["Newsreader", "serif"],
+            },
+            boxShadow: {
+              editorial: "0 22px 70px rgba(16, 32, 43, 0.12)",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(200, 111, 64, 0.08), transparent 28%),
+          radial-gradient(circle at 85% 10%, rgba(26, 94, 99, 0.1), transparent 22%),
+          linear-gradient(180deg, #f8f3ea 0%, #f6f0e5 38%, #fffdfa 100%);
+      }
+
+      .grid-overlay {
+        background-image:
+          linear-gradient(rgba(16, 32, 43, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 32, 43, 0.035) 1px, transparent 1px);
+        background-size: 38px 38px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+      }
+
+      .grain-overlay {
+        background-image:
+          radial-gradient(rgba(16, 32, 43, 0.045) 0.6px, transparent 0.6px),
+          radial-gradient(rgba(200, 111, 64, 0.035) 0.5px, transparent 0.5px);
+        background-position: 0 0, 14px 18px;
+        background-size: 26px 26px, 30px 30px;
+        opacity: 0.25;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(16px);
+      }
+
+      .chapter-kicker {
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-card::before {
+        content: "";
+        position: absolute;
+        left: -30px;
+        top: 32px;
+        height: 10px;
+        width: 10px;
+        border-radius: 999px;
+        background: #c86f40;
+        box-shadow: 0 0 0 8px rgba(200, 111, 64, 0.12);
+      }
+
+      .timeline-rail::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(180deg, rgba(200, 111, 64, 0.5), rgba(16, 32, 43, 0.08));
+      }
+
+      .metric-card {
+        border: 1px solid rgba(16, 32, 43, 0.08);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.62)),
+          rgba(255, 255, 255, 0.72);
+      }
+
+      .stat-number {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .roadmap-card {
+        position: relative;
+      }
+
+      .roadmap-card::after {
+        content: "";
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 28px;
+        width: 34px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(200, 111, 64, 0.7), rgba(200, 111, 64, 0));
+      }
+
+      .roadmap-card:last-child::after {
+        display: none;
+      }
+
+      @media (max-width: 1279px) {
+        .roadmap-card::after {
+          display: none;
+        }
+      }
+
+      .chart-shell canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      #scroll-progress {
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased selection:bg-ember/20">
+    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-1 bg-ember"></div>
+
+    <div class="pointer-events-none fixed inset-0 -z-10">
+      <div class="grid-overlay absolute inset-0"></div>
+      <div class="grain-overlay absolute inset-0"></div>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur-lg">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-tide">Oman Education Story</p>
+          <p class="text-xs text-slatewarm">Single-file narrative report</p>
+        </div>
+        <nav class="hidden items-center gap-6 text-sm text-ink/75 md:flex">
+          <a class="transition hover:text-ember" href="#history">History</a>
+          <a class="transition hover:text-ember" href="#system">System</a>
+          <a class="transition hover:text-ember" href="#boards">Boards</a>
+          <a class="transition hover:text-ember" href="#why-now">Why Now</a>
+          <a class="transition hover:text-ember" href="#oim">OIM Blueprint</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="relative overflow-hidden px-5 pb-16 pt-14 lg:px-8 lg:pb-24 lg:pt-20">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-end">
+          <div class="reveal lg:col-span-7">
+            <p class="chapter-kicker text-xs font-semibold text-tide">A data-led story about schools, systems, and the next policy move</p>
+            <h1 class="mt-5 max-w-4xl font-display text-5xl leading-[0.94] text-ink sm:text-6xl lg:text-8xl">
+              From 3 schools in 1970 to a nation preparing for an innovation-first classroom future.
+            </h1>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-ink/72 sm:text-lg">
+              This page turns your Oman education research into a shareable, single-file narrative. It explains how the system grew, who controls it, which boards operate in the market, where the gaps remain, and how an AIM-style mission could be launched across government and private schools.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#history"
+                class="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition hover:bg-tide"
+              >
+                Start the story
+              </a>
+              <a
+                href="#oim"
+                class="rounded-full border border-ink/15 bg-white/70 px-5 py-3 text-sm font-semibold text-ink transition hover:border-ember/40 hover:text-ember"
+              >
+                Jump to OIM blueprint
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal lg:col-span-5">
+            <div class="glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="metric-card rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Formal schools in 1970</p>
+                  <p class="stat-number mt-4 font-display text-5xl text-ink">3</p>
+                  <p class="mt-2 text-sm text-ink/70">About 900 students nationwide before the modern expansion era began.</p>
+                </div>
+                <div class="metric-card rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Schools in 2023</p>
+                  <p class="stat-number mt-4 font-display text-5xl text-ink">2,133</p>
+                  <p class="mt-2 text-sm text-ink/70">Government, private, bilingual, and international institutions combined.</p>
+                </div>
+                <div class="metric-card rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Students in 2025-26</p>
+                  <p class="stat-number mt-4 font-display text-4xl text-ink">854,540</p>
+                  <p class="mt-2 text-sm text-ink/70">Across public and private schools, with government schools still serving the majority.</p>
+                </div>
+                <div class="metric-card rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slatewarm">Vision 2040 pressure</p>
+                  <p class="stat-number mt-4 font-display text-4xl text-ink">550k+</p>
+                  <p class="mt-2 text-sm text-ink/70">Expected Omani workforce entrants by 2032, pushing education toward stronger innovation outcomes.</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-[1.6rem] bg-ink px-5 py-5 text-paper">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-paper/70">Core takeaway</p>
+                    <p class="mt-3 max-w-md text-sm leading-7 text-paper/88">
+                      Oman has built scale, access, and central oversight. The next challenge is quality: critical thinking, STEM depth, school-level innovation infrastructure, and better talent pipelines into a post-oil economy.
+                    </p>
+                  </div>
+                  <div class="rounded-full border border-paper/20 px-3 py-2 text-xs font-semibold text-paper/75">
+                    March 2026 research pack
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="px-5 py-14 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr]">
+          <div class="reveal lg:sticky lg:top-28 lg:self-start">
+            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 1</p>
+            <h2 class="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">
+              The long arc of Oman's school system.
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-8 text-ink/72">
+              Oman's education story is unusually compressed in time. It moves from mosque-based and Quranic learning before 1970 to a national network of public and private schools, a School Education Law, digital platforms, and Vision 2040 targets in just a few decades.
+            </p>
+
+            <div class="glass-panel mt-8 rounded-[2rem] border border-white/60 p-6 shadow-editorial">
+              <div class="chart-shell h-[320px]">
+                <canvas id="growthChart" aria-label="Growth of schools and students in Oman"></canvas>
+              </div>
+              <p class="mt-4 text-sm leading-7 text-ink/70">
+                The steep expansion matters because the next challenge is no longer only access. It is about modern pedagogy, innovation capacity, and labor-market fit.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal relative pl-10 timeline-rail">
+            <div id="historyTimeline" class="space-y-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="system" class="px-5 py-14 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal max-w-3xl">
+            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 2</p>
+            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">How the system works today.</h2>
+            <p class="mt-5 text-base leading-8 text-ink/72">
+              Oman's school system is highly centralized. The Ministry of Education sets policy, curriculum, assessment norms, and calendars for public schools and also approves the operating framework for private and international schools.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-12">
+            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-5">
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Control structure</p>
+              <div class="mt-6 space-y-4">
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Top layer</p>
+                  <h3 class="mt-2 text-lg font-semibold">Ministry of Education</h3>
+                  <p class="mt-2 text-sm leading-7 text-ink/72">
+                    Runs public school policy, curriculum, staffing models, academic standards, and sector-wide oversight.
+                  </p>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                    <p class="text-xs uppercase tracking-[0.2em] text-tide">Public schools</p>
+                    <p class="mt-3 text-3xl font-display">1,269</p>
+                    <p class="mt-2 text-sm leading-7 text-ink/70">Free up to secondary level and overwhelmingly Arabic-medium with state control.</p>
+                  </div>
+                  <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                    <p class="text-xs uppercase tracking-[0.2em] text-tide">Private schools</p>
+                    <p class="mt-3 text-3xl font-display">864+</p>
+                    <p class="mt-2 text-sm leading-7 text-ink/70">MoE-registered, fee-based, and curriculum-regulated even when international.</p>
+                  </div>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-moss">School law shift</p>
+                  <p class="mt-2 text-sm leading-7 text-ink/72">
+                    Royal Decree 31/2023 reinforced compulsory schooling, non-discrimination, and stronger penalties for non-enrollment.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-7">
+              <div class="grid gap-6 lg:grid-cols-2">
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">School mix</p>
+                  <div class="chart-shell mt-5 h-[260px]">
+                    <canvas id="schoolMixChart" aria-label="School mix in Oman"></canvas>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Learner distribution</p>
+                  <div class="chart-shell mt-5 h-[260px]">
+                    <canvas id="stageChart" aria-label="Student distribution by grade bands in Oman"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-7 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Structure</p>
+                  <p class="mt-3 text-lg font-semibold">4 + 6 + 2</p>
+                  <p class="mt-2 text-sm text-ink/72">Basic Education Cycle 1, Cycle 2, then Secondary Education.</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Teachers</p>
+                  <p class="mt-3 text-lg font-semibold">72,845</p>
+                  <p class="mt-2 text-sm text-ink/72">Total teachers across all schools, with 87.6% Omanisation in government schools.</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Early years gap</p>
+                  <p class="mt-3 text-lg font-semibold">~15%</p>
+                  <p class="mt-2 text-sm text-ink/72">Kindergarten participation remains low relative to many GCC peers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-3">
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Public model</p>
+              <h3 class="mt-3 text-2xl font-display">Free and centrally managed</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">
+                Public schools are free up to secondary level and mostly serve Omani nationals. Gender segregation begins from Grade 5 onward.
+              </p>
+            </div>
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Private market</p>
+              <h3 class="mt-3 text-2xl font-display">Diverse but regulated</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">
+                Private schools include Arabic-medium, bilingual, and international institutions. They operate with more flexibility, but still within MoE approval rules.
+              </p>
+            </div>
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">Digital direction</p>
+              <h3 class="mt-3 text-2xl font-display">Vision 2040 alignment</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">
+                Noor, AI literacy initiatives, device frameworks, and the E-school project show strong intent, but system-wide hands-on innovation infrastructure is still limited.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="boards" class="px-5 py-14 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal max-w-3xl">
+            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 3</p>
+            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">Which boards and school pathways are available in Oman?</h2>
+            <p class="mt-5 text-base leading-8 text-ink/72">
+              Oman is not entirely a one-board market. The public system is state-led, but the private sector hosts multiple curricula serving both Omanis and expatriate communities, especially in Muscat.
+            </p>
+          </div>
+
+          <div id="boardGrid" class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-12">
+            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-7">
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">What the board mix tells us</p>
+              <div class="mt-5 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">National core</p>
+                  <p class="mt-3 text-lg font-semibold">MoE curriculum</p>
+                  <p class="mt-2 text-sm text-ink/72">The dominant system and the foundation of national education policy.</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Indian network</p>
+                  <p class="mt-3 text-lg font-semibold">22 CBSE schools</p>
+                  <p class="mt-2 text-sm text-ink/72">A strong bridge for STEM mentors, curriculum transfer, and India-Oman innovation collaboration.</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Premium segment</p>
+                  <p class="mt-3 text-lg font-semibold">British-led market</p>
+                  <p class="mt-2 text-sm text-ink/72">British curriculum held 65.42% of private K-12 market share in 2025.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-ink p-6 text-paper lg:col-span-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-paper/70">Private school market pulse</p>
+              <p class="mt-4 font-display text-5xl text-paper">USD 2.45B</p>
+              <p class="mt-3 text-sm leading-7 text-paper/80">
+                Estimated K-12 private market size in 2025, projected to reach USD 4.55B by 2031. Muscat holds the largest share of enrollments, while Dhofar is among the fastest-growing governorates.
+              </p>
+              <div class="mt-6 rounded-3xl border border-paper/12 bg-paper/8 p-5">
+                <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Why this matters for policy</p>
+                <p class="mt-3 text-sm leading-7 text-paper/84">
+                  An innovation mission does not need to start from zero. Oman can combine state reach through public schools with private-school labs, expatriate school ecosystems, and PPP co-funding models.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-now" class="px-5 py-14 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="reveal lg:sticky lg:top-28 lg:self-start">
+            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 4</p>
+            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">Why Oman needs an AIM-style mission now.</h2>
+            <p class="mt-5 text-base leading-8 text-ink/72">
+              The biggest case is not only educational. It is economic. Oman wants a knowledge-driven, post-oil economy under Vision 2040, yet the school system still faces rote learning, STEM capacity gaps, weak school-level tinkering infrastructure, and a sizable employment challenge among youth.
+            </p>
+
+            <div class="glass-panel mt-8 rounded-[2rem] border border-white/60 p-6 shadow-editorial">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Youth unemployment</p>
+                  <p class="mt-3 text-4xl font-display">13.92%</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Workforce entrants by 2032</p>
+                  <p class="mt-3 text-4xl font-display">550k+</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">National startup ecosystem rank</p>
+                  <p class="mt-3 text-4xl font-display">#99</p>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Innovation target</p>
+                  <p class="mt-3 text-4xl font-display">Top 20</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2" id="reasonGrid"></div>
+        </div>
+
+        <div class="mx-auto mt-8 max-w-7xl">
+          <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
+            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">The friction points an innovation mission must solve</p>
+            <div id="challengeGrid" class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="oim" class="px-5 py-14 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal max-w-4xl">
+            <p class="chapter-kicker text-xs font-semibold text-tide">Chapter 5</p>
+            <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+              A practical AIM-style framework for Oman: Oman Innovation Mission.
+            </h2>
+            <p class="mt-5 text-base leading-8 text-ink/72">
+              The proposed solution is an Oman Innovation Mission, or OIM, with a school-facing brand such as Tafkeer Labs. The model adapts AIM India's logic to Oman's scale: government leadership, public-private participation, mentor networks, challenge programs, and regional inclusion beyond Muscat.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-12">
+            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-4">
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Core architecture</p>
+              <div id="programGrid" class="mt-5 space-y-4"></div>
+            </div>
+
+            <div class="reveal glass-panel rounded-[2rem] border border-white/60 p-6 shadow-editorial lg:col-span-8">
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">Rollout roadmap</p>
+              <div id="roadmapTrack" class="mt-6 grid gap-4 xl:grid-cols-4"></div>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-12">
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-ink p-6 text-paper lg:col-span-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-paper/70">School lab proposition</p>
+              <h3 class="mt-4 font-display text-4xl text-paper">Tafkeer Labs</h3>
+              <p class="mt-4 text-sm leading-7 text-paper/84">
+                Target Grades 5-12, equip a dedicated innovation room, blend Arabic and English instruction, and focus first on underserved governorates. A pilot of 50 government schools can scale to 500 labs before full national expansion.
+              </p>
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-3xl border border-paper/12 bg-paper/8 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Govt school lab grant</p>
+                  <p class="mt-3 text-3xl font-display">OMR 10k-15k</p>
+                </div>
+                <div class="rounded-3xl border border-paper/12 bg-paper/8 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Phase 1 school target</p>
+                  <p class="mt-3 text-3xl font-display">500 labs</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6 lg:col-span-7">
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slatewarm">How implementation could work</p>
+              <div class="mt-5 grid gap-4 md:grid-cols-2">
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Government schools</p>
+                  <ul class="mt-3 space-y-3 text-sm leading-7 text-ink/72">
+                    <li>Set up one 100 sq meter innovation room per selected school.</li>
+                    <li>Train two teachers as lab leads and assign one mentor for every five schools.</li>
+                    <li>Integrate tinkering into non-exam schedules instead of overloading the core syllabus.</li>
+                  </ul>
+                </div>
+                <div class="rounded-3xl border border-ink/10 bg-white/80 p-5">
+                  <p class="text-xs uppercase tracking-[0.2em] text-ember">Private schools</p>
+                  <ul class="mt-3 space-y-3 text-sm leading-7 text-ink/72">
+                    <li>Use a PPP cost-sharing model where schools co-invest and gain network access.</li>
+                    <li>Make participation conditional on opening lab access to a nearby government school.</li>
+                    <li>Use CBSE, British, IB, and American schools as early pilot anchors.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-3xl border border-ink/10 bg-sand/45 p-5">
+                <p class="text-xs uppercase tracking-[0.2em] text-slatewarm">Why India is a natural partner</p>
+                <p class="mt-3 text-sm leading-7 text-ink/72">
+                  Oman already has 22 CBSE schools serving 48,000+ students, a large Indian expatriate professional base, and an existing India-Oman Science and Technology cooperation framework. That makes curriculum transfer, mentor recruitment, and pilot design materially easier.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-5 pb-16 pt-6 lg:px-8 lg:pb-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal rounded-[2.25rem] border border-ink/10 bg-gradient-to-br from-ink to-tide p-8 text-paper shadow-editorial lg:p-10">
+            <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-paper/65">Closing read</p>
+                <h2 class="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
+                  Oman does not need to copy AIM line-by-line. It needs to translate the logic into its own scale, language, and labor-market reality.
+                </h2>
+                <p class="mt-5 max-w-2xl text-sm leading-7 text-paper/84">
+                  The provided research suggests the country already has the policy ambition, central control, and public-private mechanisms to do it. What is missing is a visible, national, school-to-startup pipeline that turns education from a delivery system into an innovation engine.
+                </p>
+              </div>
+              <div class="rounded-[1.8rem] border border-paper/12 bg-paper/8 p-6">
+                <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Source note</p>
+                <p class="mt-3 text-sm leading-7 text-paper/84">
+                  This page is built from the research pack you supplied, including Oman Ministry of Education, World Bank, TIMSS, Oman Observer, Times of Oman, Vision 2040, and AIM-related materials compiled through March 2026.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const historyMilestones = [
+        {
+          year: "Pre-1970",
+          title: "Education was limited and mostly religious.",
+          body: "Before the modern state-led education push, formal schooling was scarce and centered around Quranic and mosque-based learning focused on Arabic, Islam, and basic mathematics.",
+          stat: "Only 3 formal schools by 1970",
+        },
+        {
+          year: "1970s-1980s",
+          title: "Rapid expansion under Sultan Qaboos changed the baseline.",
+          body: "A national education program quickly expanded access. By the late 1980s, the system had reached roughly 700 schools and around 275,000 students.",
+          stat: "~700 schools, ~275k students",
+        },
+        {
+          year: "1997-1998",
+          title: "Basic Education reform reorganized the school ladder.",
+          body: "Oman introduced a unified Basic Education structure to replace the older General Education system, setting the basis for the 4 + 6 + 2 model still visible today.",
+          stat: "313,516 students in 411 primary schools in 1998",
+        },
+        {
+          year: "2006-2007",
+          title: "National scale moved past the half-million student mark.",
+          body: "Government schools alone reached about 560,000 students in 1,053 public schools, while private schooling remained comparatively small but growing.",
+          stat: "~560k public students",
+        },
+        {
+          year: "2023",
+          title: "The system became both large and more diverse.",
+          body: "Across all types, Oman reported 898,073 students, 2,133 schools, and 72,845 teachers, showing both strong scale and a broadening private market.",
+          stat: "2,133 schools, 898,073 students",
+        },
+        {
+          year: "2024-2026",
+          title: "The conversation shifted from access to quality and future readiness.",
+          body: "Royal Decree 31/2023 tightened compulsory education expectations while Vision 2040, digital learning, and AI literacy initiatives raised expectations for the next phase of reform.",
+          stat: "Vision 2040, AI literacy, stricter schooling law",
+        },
+      ];
+
+      const boards = [
+        {
+          name: "Oman National Curriculum",
+          accent: "text-ember",
+          type: "Government",
+          audience: "Mainly Omani nationals",
+          note: "The Ministry of Education curriculum dominates the public system and defines the country's core school pathway.",
+        },
+        {
+          name: "CBSE",
+          accent: "text-tide",
+          type: "Indian",
+          audience: "Indian expatriate families",
+          note: "22 Indian schools serve 48,000+ students, creating a strong bridge for STEM, exam prep, and India-Oman collaboration.",
+        },
+        {
+          name: "Cambridge / IGCSE / A-Level",
+          accent: "text-moss",
+          type: "British",
+          audience: "Multi-national private market",
+          note: "The British track leads Oman's private K-12 market and is often seen as the premium academic pathway.",
+        },
+        {
+          name: "International Baccalaureate",
+          accent: "text-ember",
+          type: "International",
+          audience: "Premium international segment",
+          note: "IB schools are fewer but influential, especially for globally mobile families and inquiry-based learning models.",
+        },
+        {
+          name: "American Curriculum",
+          accent: "text-tide",
+          type: "American",
+          audience: "US and international families",
+          note: "Often concentrated in higher-end private schools with strong extracurricular and STEM positioning.",
+        },
+        {
+          name: "Pakistani Curriculum",
+          accent: "text-moss",
+          type: "Pakistani",
+          audience: "Pakistani expatriate families",
+          note: "A community-specific option that broadens the private sector beyond the dominant British and Indian offerings.",
+        },
+        {
+          name: "French Curriculum",
+          accent: "text-ember",
+          type: "French",
+          audience: "French expatriate families",
+          note: "A niche but important international option in Muscat's expatriate education market.",
+        },
+        {
+          name: "Sri Lankan Curriculum",
+          accent: "text-tide",
+          type: "Sri Lankan",
+          audience: "Sri Lankan expatriate families",
+          note: "Another specialized expatriate pathway that reflects the diversity of Oman's private education base.",
+        },
+      ];
+
+      const reasons = [
+        "Youth unemployment remains high while 550,000+ Omanis are expected to enter the workforce by 2032.",
+        "Vision 2040 depends on a knowledge-based, post-oil economy with stronger innovation capacity.",
+        "Rote learning still dominates many classrooms, weakening analytical and problem-solving skills.",
+        "Government schools still lack a national tinkering or innovation lab network at scale.",
+        "Most students are in public schools, so innovation access cannot rely on private institutions alone.",
+        "A stronger school pipeline is needed to feed Oman's startup and research ecosystem.",
+        "Rural and underserved governorates need inclusion, not only Muscat-centered investment.",
+        "Existing digital initiatives need a hands-on layer: robotics, AI, prototyping, and design thinking.",
+        "The private sector continues to report skill mismatches in communication, teamwork, and work readiness.",
+        "India-Oman science and technology cooperation already exists, giving Oman a ready external partner.",
+      ];
+
+      const challenges = [
+        {
+          title: "Rote-led pedagogy",
+          body: "Students are often assessed for memory more than experimentation, which makes design thinking and inquiry-based learning harder to scale.",
+        },
+        {
+          title: "STEM infrastructure gaps",
+          body: "Schools outside major urban centers often lack labs, digital tools, and up-to-date teacher support for technology-heavy instruction.",
+        },
+        {
+          title: "Teacher upskilling needs",
+          body: "Training exists, but there is still a gap in modern STEM pedagogy, prototyping methods, and innovation mentoring.",
+        },
+        {
+          title: "Urban-rural imbalance",
+          body: "Muscat leads on premium schools and private investment, while interior and remote regions remain more constrained.",
+        },
+        {
+          title: "Weak innovation pipeline",
+          body: "Schooling, higher education, and startup support are improving, but they are not yet connected as one national innovation funnel.",
+        },
+        {
+          title: "Labor-market misalignment",
+          body: "Employers still report deficits in critical thinking, teamwork, communication, and practical readiness.",
+        },
+      ];
+
+      const programs = [
+        {
+          name: "Tafkeer Labs",
+          body: "School-level tinkering labs for Grades 5-12 in both government and private schools, with Arabic-friendly STEM and design-thinking modules.",
+        },
+        {
+          name: "Oman Incubation Centres",
+          body: "University and institutional incubation hubs focused on sectors such as energy, tourism, fisheries, AI, and HealthTech.",
+        },
+        {
+          name: "Community Innovation Centres",
+          body: "Grassroots innovation nodes in underserved wilayats for local problem-solving in water, agriculture, fisheries, and tourism.",
+        },
+        {
+          name: "Oman New Challenges",
+          body: "Challenge grants for startups and innovators to solve ministry-defined national problems with a first-buyer procurement model.",
+        },
+        {
+          name: "Mentor of Change Oman",
+          body: "A volunteer mentor network drawn from industry, academia, startups, and the expatriate technology community.",
+        },
+      ];
+
+      const roadmap = [
+        {
+          phase: "Phase 0",
+          years: "0-6 months",
+          title: "Design and policy setup",
+          body: "Create the OIM office, define the policy framework, and sign a knowledge-transfer MOU with India-based innovation partners.",
+        },
+        {
+          phase: "Phase 1",
+          years: "Years 1-2",
+          title: "Pilot across selected governorates",
+          body: "Launch 50 government-school labs, 3 incubation centers, 1 community innovation center, and 2 national challenges.",
+        },
+        {
+          phase: "Phase 2",
+          years: "Years 3-5",
+          title: "Scale nationally",
+          body: "Reach all 11 governorates with 500 labs, 10 incubation centers, 5 community innovation centers, and a deeper mentor network.",
+        },
+        {
+          phase: "Phase 3",
+          years: "Years 6-10",
+          title: "Expand to full ecosystem mode",
+          body: "Bring private schools fully into the network, create international linkages, and align the mission tightly to Vision 2040 outcomes.",
+        },
+      ];
+
+      const historyTimeline = document.getElementById("historyTimeline");
+      const boardGrid = document.getElementById("boardGrid");
+      const reasonGrid = document.getElementById("reasonGrid");
+      const challengeGrid = document.getElementById("challengeGrid");
+      const programGrid = document.getElementById("programGrid");
+      const roadmapTrack = document.getElementById("roadmapTrack");
+
+      historyTimeline.innerHTML = historyMilestones
+        .map(
+          (item) => `
+            <article class="timeline-card relative rounded-[2rem] border border-ink/10 bg-white/75 p-6 shadow-sm reveal">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-tide">${item.year}</p>
+              <h3 class="mt-3 font-display text-3xl leading-tight text-ink">${item.title}</h3>
+              <p class="mt-4 text-sm leading-7 text-ink/72">${item.body}</p>
+              <div class="mt-4 inline-flex rounded-full bg-sand/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink/72">
+                ${item.stat}
+              </div>
+            </article>
+          `
+        )
+        .join("");
+
+      boardGrid.innerHTML = boards
+        .map(
+          (item) => `
+            <article class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6 transition hover:-translate-y-1 hover:shadow-editorial">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] ${item.accent}">${item.type}</p>
+              <h3 class="mt-3 font-display text-3xl leading-tight">${item.name}</h3>
+              <p class="mt-4 text-sm font-medium text-ink/72">${item.audience}</p>
+              <p class="mt-3 text-sm leading-7 text-ink/72">${item.note}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      reasonGrid.innerHTML = reasons
+        .map(
+          (item, index) => `
+            <article class="reveal rounded-[2rem] border border-ink/10 bg-white/75 p-6">
+              <div class="flex items-start gap-4">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ember/12 text-sm font-semibold text-ember">
+                  ${String(index + 1).padStart(2, "0")}
+                </div>
+                <p class="text-sm leading-7 text-ink/76">${item}</p>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+
+      challengeGrid.innerHTML = challenges
+        .map(
+          (item) => `
+            <article class="reveal rounded-[1.7rem] border border-ink/10 bg-white/80 p-5">
+              <h3 class="text-lg font-semibold text-ink">${item.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      programGrid.innerHTML = programs
+        .map(
+          (item) => `
+            <article class="rounded-[1.6rem] border border-ink/10 bg-white/80 p-5">
+              <h3 class="text-lg font-semibold">${item.name}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      roadmapTrack.innerHTML = roadmap
+        .map(
+          (item) => `
+            <article class="roadmap-card rounded-[1.8rem] border border-ink/10 bg-white/80 p-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ember">${item.phase}</p>
+              <p class="mt-2 text-sm font-medium text-ink/60">${item.years}</p>
+              <h3 class="mt-3 font-display text-2xl leading-tight">${item.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/72">${item.body}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      const makeGridColor = (alpha) => `rgba(16, 32, 43, ${alpha})`;
+      const labelColor = "rgba(16, 32, 43, 0.72)";
+
+      new Chart(document.getElementById("growthChart"), {
+        type: "line",
+        data: {
+          labels: ["1970", "Late 1980s", "1998", "2006-07", "2023"],
+          datasets: [
+            {
+              label: "Schools",
+              data: [3, 700, 411, 1053, 2133],
+              borderColor: "#c86f40",
+              backgroundColor: "rgba(200, 111, 64, 0.18)",
+              fill: true,
+              tension: 0.35,
+              yAxisID: "y",
+            },
+            {
+              label: "Students",
+              data: [900, 275000, 313516, 580000, 898073],
+              borderColor: "#1a5e63",
+              backgroundColor: "rgba(26, 94, 99, 0.12)",
+              tension: 0.35,
+              yAxisID: "y1",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              labels: {
+                color: labelColor,
+                usePointStyle: true,
+              },
+            },
+            tooltip: {
+              backgroundColor: "rgba(16, 32, 43, 0.92)",
+              padding: 12,
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: "rgba(16, 32, 43, 0.05)" },
+              ticks: { color: labelColor },
+            },
+            y: {
+              position: "left",
+              grid: { color: makeGridColor(0.06) },
+              ticks: { color: labelColor },
+            },
+            y1: {
+              position: "right",
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: labelColor,
+                callback: (value) => {
+                  if (value >= 1000000) return `${value / 1000000}M`;
+                  if (value >= 1000) return `${value / 1000}k`;
+                  return value;
+                },
+              },
+            },
+          },
+        },
+      });
+
+      new Chart(document.getElementById("schoolMixChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Government schools", "Private schools"],
+          datasets: [
+            {
+              data: [1269, 864],
+              backgroundColor: ["#1a5e63", "#c86f40"],
+              borderWidth: 0,
+              hoverOffset: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                color: labelColor,
+                usePointStyle: true,
+                padding: 18,
+              },
+            },
+            tooltip: {
+              backgroundColor: "rgba(16, 32, 43, 0.92)",
+              padding: 12,
+            },
+          },
+        },
+      });
+
+      new Chart(document.getElementById("stageChart"), {
+        type: "bar",
+        data: {
+          labels: ["Grades 1-4", "Grades 5-8", "Grades 9-12"],
+          datasets: [
+            {
+              label: "Students",
+              data: [304913, 261804, 120101],
+              backgroundColor: ["#c86f40", "#1a5e63", "#6f7d52"],
+              borderRadius: 16,
+              borderSkipped: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false,
+            },
+            tooltip: {
+              backgroundColor: "rgba(16, 32, 43, 0.92)",
+              padding: 12,
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: labelColor },
+            },
+            y: {
+              grid: { color: makeGridColor(0.06) },
+              ticks: {
+                color: labelColor,
+                callback: (value) => `${value / 1000}k`,
+              },
+            },
+          },
+        },
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.18,
+        }
+      );
+
+      reveals.forEach((item) => observer.observe(item));
+
+      const progress = document.getElementById("scroll-progress");
+      const setProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+      };
+
+      setProgress();
+      window.addEventListener("scroll", setProgress, { passive: true });
+      window.addEventListener("resize", setProgress);
+    </script>
+  </body>
+</html>
