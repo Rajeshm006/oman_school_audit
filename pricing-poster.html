@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oman Pricing Poster | SVG-first comparison</title>
+    <meta
+      name="description"
+      content="A one-view SVG-first pricing poster comparing with-printing and without-printing school pricing scenarios across student-count tiers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --page-bg: #091420;
+        --page-bg-soft: #102335;
+        --ink: #0f2336;
+        --ink-soft: #53697e;
+        --line: #cfdae4;
+        --panel: rgba(255, 252, 247, 0.92);
+        --panel-strong: rgba(255, 255, 255, 0.98);
+        --navy: #17324d;
+        --teal: #0d8a7d;
+        --gold: #cd8b3d;
+        --ember: #d76836;
+        --paper: #f7f2ea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(205, 139, 61, 0.16), transparent 28%),
+          radial-gradient(circle at 82% 16%, rgba(13, 138, 125, 0.18), transparent 22%),
+          linear-gradient(160deg, var(--page-bg) 0%, var(--page-bg-soft) 52%, #0b1725 100%);
+        color: #f8fafc;
+      }
+
+      .page-shell {
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .toolbar {
+        width: min(1680px, 100%);
+        margin: 0 auto 1.25rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .toolbar-copy {
+        max-width: 60rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.55rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #8bb7d5;
+      }
+
+      .page-title {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(2rem, 4vw, 3.65rem);
+        line-height: 0.98;
+      }
+
+      .page-copy {
+        margin: 0.85rem 0 0;
+        max-width: 54rem;
+        color: rgba(232, 240, 247, 0.82);
+        font-size: 1.02rem;
+        line-height: 1.7;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .download-button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.95rem 1.3rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        color: #08111b;
+        background:
+          linear-gradient(135deg, #f7d6a5 0%, #f0ba67 46%, #d98b2f 100%);
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .download-button:hover {
+        transform: translateY(-1px);
+        box-shadow:
+          0 18px 46px rgba(0, 0, 0, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.52);
+      }
+
+      .download-note {
+        margin: 0;
+        font-size: 0.92rem;
+        color: rgba(232, 240, 247, 0.72);
+      }
+
+      .poster-frame {
+        width: min(1680px, 100%);
+        margin: 0 auto;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 2rem;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+          rgba(3, 9, 15, 0.34);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.28);
+        overflow: auto;
+      }
+
+      #poster-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-width: 980px;
+      }
+
+      @media (max-width: 900px) {
+        .toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .toolbar-actions {
+          justify-content: flex-start;
+        }
+
+        #poster-svg {
+          min-width: 900px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="toolbar">
+        <div class="toolbar-copy">
+          <p class="eyebrow">Static SVG Poster</p>
+          <h1 class="page-title">Oman pricing comparison in a single export-ready view</h1>
+          <p class="page-copy">
+            This page turns the two screenshots into a print-style poster. It compares the
+            <strong>With Printing &amp; Hosting</strong> and <strong>Without Printing &amp; Hosting</strong>
+            scenarios with SVG-native charts, then lets you download the full poster as a vector SVG.
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="download-svg" class="download-button" type="button">Download Poster SVG</button>
+          <p class="download-note">The poster below is rendered as SVG, so the export stays crisp in Figma, Keynote, or print.</p>
+        </div>
+      </section>
+
+      <section class="poster-frame" aria-label="Pricing poster container">
+        <svg
+          id="poster-svg"
+          viewBox="0 0 1600 1220"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-labelledby="poster-title poster-desc"
+        >
+          <title id="poster-title">Oman pricing comparison poster</title>
+          <desc id="poster-desc">
+            A static poster comparing with-printing-and-hosting and without-printing-and-hosting
+            pricing models across five student tiers using a trend chart, a broken-axis annual total
+            comparison chart, and an exact values table.
+          </desc>
+        </svg>
+      </section>
+    </main>
+
+    <script>
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const POSTER = document.getElementById("poster-svg");
+
+      const DATA = {
+        tiers: [5000, 10000, 15000, 25000, 400000],
+        scenarios: [
+          {
+            id: "with",
+            label: "With Printing & Hosting",
+            shortLabel: "With printing",
+            color: "#17324d",
+            soft: "#e7eef6",
+            unitCosts: [35, 30, 30, 25, 20],
+            annualTotals: [175000, 300000, 450000, 625000, 8000000],
+            totalLabel: "Annual Cost",
+          },
+          {
+            id: "without",
+            label: "Without Printing & Hosting",
+            shortLabel: "Without printing",
+            color: "#0d8a7d",
+            soft: "#dff4f0",
+            unitCosts: [30, 25, 25, 20, 20],
+            annualTotals: [150000, 250000, 375000, 500000, 8000000],
+            totalLabel: "Revenue (source label)",
+          },
+        ],
+      };
+
+      function svgEl(tag, attrs = {}, textContent = "") {
+        const node = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([key, value]) => {
+          if (value !== undefined && value !== null) {
+            node.setAttribute(key, String(value));
+          }
+        });
+        if (textContent) {
+          node.textContent = textContent;
+        }
+        return node;
+      }
+
+      function addText(parent, x, y, className, text, attrs = {}) {
+        const node = svgEl("text", { x, y, class: className, ...attrs }, text);
+        parent.appendChild(node);
+        return node;
+      }
+
+      function addMultilineText(parent, x, y, className, lines, lineHeight, attrs = {}) {
+        const text = svgEl("text", { x, y, class: className, ...attrs });
+        lines.forEach((line, index) => {
+          const tspan = svgEl(
+            "tspan",
+            { x, dy: index === 0 ? 0 : lineHeight },
+            line
+          );
+          text.appendChild(tspan);
+        });
+        parent.appendChild(text);
+        return text;
+      }
+
+      function linePath(points) {
+        return points
+          .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
+          .join(" ");
+      }
+
+      function closedBandPath(upper, lower) {
+        const start = linePath(upper);
+        const returnPath = lower
+          .slice()
+          .reverse()
+          .map((point) => `L ${point.x} ${point.y}`)
+          .join(" ");
+        return `${start} ${returnPath} Z`;
+      }
+
+      function formatCount(value) {
+        if (value >= 1000) {
+          return `${Math.round(value / 1000)}k`;
+        }
+        return new Intl.NumberFormat("en-US").format(value);
+      }
+
+      function formatCountLong(value) {
+        return new Intl.NumberFormat("en-US").format(value);
+      }
+
+      function formatCompactCurrency(value) {
+        if (value >= 1000000) {
+          return `OMR ${(value / 1000000).toFixed(1)}M`;
+        }
+        if (value >= 1000) {
+          const rounded = value % 1000 === 0 ? value / 1000 : (value / 1000).toFixed(1);
+          return `OMR ${rounded}k`;
+        }
+        return `OMR ${value}`;
+      }
+
+      function formatCurrencyExact(value) {
+        return `OMR ${new Intl.NumberFormat("en-US").format(value)}`;
+      }
+
+      function formatUnit(value) {
+        return `OMR ${value}`;
+      }
+
+      function createDefs() {
+        const defs = svgEl("defs");
+
+        const posterGradient = svgEl("linearGradient", {
+          id: "posterGradient",
+          x1: "0%",
+          y1: "0%",
+          x2: "100%",
+          y2: "100%",
+        });
+        posterGradient.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#fcf8f0" }),
+          svgEl("stop", { offset: "56%", "stop-color": "#f5efe5" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#f3eee7" })
+        );
+
+        const haloOne = svgEl("radialGradient", { id: "haloOne" });
+        haloOne.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#f2bf7a", "stop-opacity": "0.34" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#f2bf7a", "stop-opacity": "0" })
+        );
+
+        const haloTwo = svgEl("radialGradient", { id: "haloTwo" });
+        haloTwo.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#61c9bb", "stop-opacity": "0.24" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#61c9bb", "stop-opacity": "0" })
+        );
+
+        const panelGradient = svgEl("linearGradient", {
+          id: "panelGradient",
+          x1: "0%",
+          y1: "0%",
+          x2: "0%",
+          y2: "100%",
+        });
+        panelGradient.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "0.92" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#fbf8f3", "stop-opacity": "0.78" })
+        );
+
+        const navyGradient = svgEl("linearGradient", {
+          id: "navyGradient",
+          x1: "0%",
+          y1: "0%",
+          x2: "100%",
+          y2: "0%",
+        });
+        navyGradient.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#17324d" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#2a5377" })
+        );
+
+        const tealGradient = svgEl("linearGradient", {
+          id: "tealGradient",
+          x1: "0%",
+          y1: "0%",
+          x2: "100%",
+          y2: "0%",
+        });
+        tealGradient.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#0d8a7d" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#2fb3a5" })
+        );
+
+        const bandGradient = svgEl("linearGradient", {
+          id: "bandGradient",
+          x1: "0%",
+          y1: "0%",
+          x2: "0%",
+          y2: "100%",
+        });
+        bandGradient.append(
+          svgEl("stop", { offset: "0%", "stop-color": "#d76836", "stop-opacity": "0.18" }),
+          svgEl("stop", { offset: "100%", "stop-color": "#d76836", "stop-opacity": "0.03" })
+        );
+
+        const gridPattern = svgEl("pattern", {
+          id: "gridPattern",
+          width: "44",
+          height: "44",
+          patternUnits: "userSpaceOnUse",
+        });
+        gridPattern.append(
+          svgEl("path", {
+            d: "M 44 0 L 0 0 0 44",
+            fill: "none",
+            stroke: "#dfe7ee",
+            "stroke-width": "1",
+            "stroke-opacity": "0.7",
+          })
+        );
+
+        const shadow = svgEl("filter", {
+          id: "softShadow",
+          x: "-20%",
+          y: "-20%",
+          width: "140%",
+          height: "140%",
+        });
+        shadow.append(
+          svgEl("feDropShadow", {
+            dx: "0",
+            dy: "18",
+            stdDeviation: "20",
+            "flood-color": "#11253a",
+            "flood-opacity": "0.12",
+          })
+        );
+
+        const style = svgEl(
+          "style",
+          {},
+          `
+            .poster-title { font: 700 60px "Fraunces", Georgia, serif; fill: #10253a; }
+            .poster-subtitle { font: 500 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #55697e; }
+            .eyebrow-svg { font: 700 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #6d7f8f; letter-spacing: 0.26em; text-transform: uppercase; }
+            .chip-text { font: 700 13px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #26445f; letter-spacing: 0.08em; text-transform: uppercase; }
+            .stat-label { font: 700 13px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #72869a; letter-spacing: 0.12em; text-transform: uppercase; }
+            .stat-value { font: 700 30px "Fraunces", Georgia, serif; fill: #10253a; }
+            .stat-note { font: 500 16px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #596d80; }
+            .panel-title { font: 700 28px "Fraunces", Georgia, serif; fill: #11253b; }
+            .panel-copy { font: 500 17px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #62788d; }
+            .axis-label { font: 700 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #6f8397; letter-spacing: 0.09em; text-transform: uppercase; }
+            .tick-label { font: 500 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #6b8095; }
+            .tick-label-strong { font: 600 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #53687c; }
+            .point-value-navy { font: 700 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #17324d; }
+            .point-value-teal { font: 700 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #0d8a7d; }
+            .annotation { font: 600 15px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #19324b; }
+            .annotation-soft { font: 500 14px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #5f7589; }
+            .table-section { font: 700 18px "Fraunces", Georgia, serif; fill: #11253b; }
+            .table-label { font: 600 15px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #42596f; }
+            .table-value { font: 600 17px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #11253b; }
+            .method-title { font: 700 22px "Fraunces", Georgia, serif; fill: #11253b; }
+            .method-copy { font: 500 17px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #5f7589; }
+            .method-index { font: 700 16px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #d76836; }
+            .footer-note { font: 500 13px "IBM Plex Sans", "Segoe UI", sans-serif; fill: #6c8094; }
+          `
+        );
+
+        defs.append(
+          posterGradient,
+          haloOne,
+          haloTwo,
+          panelGradient,
+          navyGradient,
+          tealGradient,
+          bandGradient,
+          gridPattern,
+          shadow,
+          style
+        );
+
+        return defs;
+      }
+
+      function drawCard(parent, x, y, width, height) {
+        const card = svgEl("rect", {
+          x,
+          y,
+          width,
+          height,
+          rx: 28,
+          fill: "url(#panelGradient)",
+          stroke: "#d8e1e8",
+          "stroke-width": "1",
+          filter: "url(#softShadow)",
+        });
+        parent.appendChild(card);
+        return card;
+      }
+
+      function drawSummaryCard(parent, x, y, width, height, label, value, note, accent) {
+        drawCard(parent, x, y, width, height);
+        parent.appendChild(
+          svgEl("rect", {
+            x: x + 18,
+            y: y + 18,
+            width: width - 36,
+            height: 6,
+            rx: 3,
+            fill: accent,
+          })
+        );
+        addText(parent, x + 22, y + 56, "stat-label", label);
+        addText(parent, x + 22, y + 98, "stat-value", value);
+        addMultilineText(parent, x + 22, y + 128, "stat-note", note, 22);
+      }
+
+      function drawHeader(parent) {
+        addText(parent, 84, 86, "eyebrow-svg", "Oman school pricing poster");
+        addMultilineText(
+          parent,
+          84,
+          152,
+          "poster-title",
+          [
+            "Printing & hosting adds a steady premium,",
+            "then both models converge at enterprise scale.",
+          ],
+          66
+        );
+        addMultilineText(
+          parent,
+          84,
+          296,
+          "poster-subtitle",
+          [
+            "A one-view comparison across five student tiers, designed as a static poster rather than an interactive dashboard.",
+            "The layout combines trend, comparison, and exact lookup so the story still works in a boardroom, PDF, or print export.",
+          ],
+          28
+        );
+
+        const chips = [
+          "2 pricing scenarios",
+          "5 student tiers",
+          "SVG-native export",
+        ];
+
+        chips.forEach((chip, index) => {
+          const chipX = 84 + index * 190;
+          parent.appendChild(
+            svgEl("rect", {
+              x: chipX,
+              y: 364,
+              width: 168,
+              height: 36,
+              rx: 18,
+              fill: "#eef3f8",
+              stroke: "#dae4ec",
+              "stroke-width": "1",
+            })
+          );
+          addText(parent, chipX + 84, 387, "chip-text", chip, { "text-anchor": "middle" });
+        });
+
+        drawSummaryCard(
+          parent,
+          920,
+          88,
+          196,
+          148,
+          "Per-student premium",
+          "+ OMR 5",
+          ["Stable from", "5k to 25k"],
+          "#d76836"
+        );
+        drawSummaryCard(
+          parent,
+          1130,
+          88,
+          196,
+          148,
+          "Peak annual gap",
+          "OMR 125k",
+          ["At the", "25,000-student tier"],
+          "#cd8b3d"
+        );
+        drawSummaryCard(
+          parent,
+          1340,
+          88,
+          196,
+          148,
+          "Convergence point",
+          "400k / OMR 20",
+          ["Both models reach", "OMR 8.0M total"],
+          "#0d8a7d"
+        );
+      }
+
+      function drawUnitCostChart(parent, x, y, width, height) {
+        drawCard(parent, x, y, width, height);
+        addText(parent, x + 28, y + 46, "panel-title", "Per-student price drops quickly, then equalizes");
+        addMultilineText(
+          parent,
+          x + 28,
+          y + 76,
+          "panel-copy",
+          [
+            "A trend chart works well here because the key question is directional: how unit economics move as the student base grows.",
+            "The y-axis is intentionally cropped so the 20-35 OMR range reads clearly without pretending the values start at zero.",
+          ],
+          22
+        );
+
+        const chartLeft = x + 62;
+        const chartTop = y + 140;
+        const chartWidth = width - 116;
+        const chartHeight = height - 192;
+        const xStart = chartLeft + 32;
+        const xEnd = chartLeft + chartWidth - 36;
+        const yMin = 18;
+        const yMax = 36;
+
+        const xScale = (index) => xStart + (index / (DATA.tiers.length - 1)) * (xEnd - xStart);
+        const yScale = (value) => chartTop + chartHeight - ((value - yMin) / (yMax - yMin)) * chartHeight;
+
+        [20, 25, 30, 35].forEach((tick) => {
+          const yPos = yScale(tick);
+          parent.appendChild(
+            svgEl("line", {
+              x1: chartLeft,
+              y1: yPos,
+              x2: chartLeft + chartWidth,
+              y2: yPos,
+              stroke: "#d7e0e8",
+              "stroke-width": "1",
+              "stroke-dasharray": "4 8",
+            })
+          );
+          addText(parent, chartLeft - 10, yPos + 5, "tick-label", `${tick}`, {
+            "text-anchor": "end",
+          });
+        });
+
+        addText(parent, chartLeft, chartTop - 16, "axis-label", "OMR per student");
+
+        const withPoints = DATA.scenarios[0].unitCosts.map((value, index) => ({
+          x: xScale(index),
+          y: yScale(value),
+          value,
+        }));
+        const withoutPoints = DATA.scenarios[1].unitCosts.map((value, index) => ({
+          x: xScale(index),
+          y: yScale(value),
+          value,
+        }));
+
+        parent.appendChild(
+          svgEl("path", {
+            d: closedBandPath(withPoints, withoutPoints),
+            fill: "url(#bandGradient)",
+          })
+        );
+
+        parent.appendChild(
+          svgEl("path", {
+            d: linePath(withPoints),
+            fill: "none",
+            stroke: "url(#navyGradient)",
+            "stroke-width": "4",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+          })
+        );
+        parent.appendChild(
+          svgEl("path", {
+            d: linePath(withoutPoints),
+            fill: "none",
+            stroke: "url(#tealGradient)",
+            "stroke-width": "4",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+          })
+        );
+
+        DATA.tiers.forEach((tier, index) => {
+          const xPos = xScale(index);
+          parent.appendChild(
+            svgEl("line", {
+              x1: xPos,
+              y1: chartTop + chartHeight,
+              x2: xPos,
+              y2: chartTop + chartHeight + 8,
+              stroke: "#9eb1c2",
+              "stroke-width": "1.4",
+            })
+          );
+          addText(parent, xPos, chartTop + chartHeight + 30, "tick-label-strong", formatCount(tier), {
+            "text-anchor": "middle",
+          });
+        });
+
+        addText(parent, xEnd, chartTop + chartHeight + 56, "axis-label", "Student count tier", {
+          "text-anchor": "end",
+        });
+
+        withPoints.forEach((point, index) => {
+          parent.appendChild(
+            svgEl("circle", {
+              cx: point.x,
+              cy: point.y,
+              r: "7.5",
+              fill: "#17324d",
+              stroke: "#ffffff",
+              "stroke-width": "3",
+            })
+          );
+          if (index < withPoints.length - 1) {
+            addText(parent, point.x, point.y - 15, "point-value-navy", `${point.value}`, {
+              "text-anchor": "middle",
+            });
+          }
+        });
+
+        withoutPoints.forEach((point, index) => {
+          parent.appendChild(
+            svgEl("circle", {
+              cx: point.x,
+              cy: point.y,
+              r: "7.5",
+              fill: "#0d8a7d",
+              stroke: "#ffffff",
+              "stroke-width": "3",
+            })
+          );
+          if (index < withoutPoints.length - 1) {
+            addText(parent, point.x, point.y + 28, "point-value-teal", `${point.value}`, {
+              "text-anchor": "middle",
+            });
+          }
+        });
+
+        parent.appendChild(
+          svgEl("rect", {
+            x: withPoints[1].x - 68,
+            y: withPoints[1].y - 54,
+            width: 136,
+            height: 32,
+            rx: 16,
+            fill: "#fff3ea",
+            stroke: "#f1c5ad",
+            "stroke-width": "1",
+          })
+        );
+        addText(parent, withPoints[1].x, withPoints[1].y - 33, "annotation", "+ OMR 5 premium", {
+          "text-anchor": "middle",
+        });
+
+        addText(parent, withPoints[0].x + 14, withPoints[0].y - 18, "annotation", DATA.scenarios[0].label);
+        addText(parent, withoutPoints[0].x + 14, withoutPoints[0].y + 26, "annotation", DATA.scenarios[1].label);
+
+        parent.appendChild(
+          svgEl("circle", {
+            cx: withPoints[4].x,
+            cy: withPoints[4].y,
+            r: "11",
+            fill: "#f8f6f2",
+            stroke: "#cd8b3d",
+            "stroke-width": "3",
+          })
+        );
+        parent.appendChild(
+          svgEl("circle", {
+            cx: withPoints[4].x,
+            cy: withPoints[4].y,
+            r: "5",
+            fill: "#17324d",
+          })
+        );
+        parent.appendChild(
+          svgEl("circle", {
+            cx: withPoints[4].x,
+            cy: withPoints[4].y,
+            r: "2.4",
+            fill: "#0d8a7d",
+          })
+        );
+        addText(parent, withPoints[4].x + 16, withPoints[4].y - 12, "annotation", "Both models meet at OMR 20");
+      }
+
+      function drawAnnualComparisonChart(parent, x, y, width, height) {
+        drawCard(parent, x, y, width, height);
+        addText(parent, x + 28, y + 46, "panel-title", "Annual totals need a break to keep 8.0M readable");
+        addMultilineText(
+          parent,
+          x + 28,
+          y + 76,
+          "panel-copy",
+          [
+            "A plain grouped bar chart would flatten the smaller tiers because the last point jumps from 625k to 8.0M.",
+            "This broken-axis dumbbell keeps the comparison honest while preserving the outlier in the same poster view.",
+          ],
+          22
+        );
+
+        const chartLeft = x + 154;
+        const chartTop = y + 150;
+        const chartWidth = width - 208;
+        const chartHeight = height - 212;
+        const rowGap = chartHeight / (DATA.tiers.length - 1);
+        const segmentOneWidth = 398;
+        const gapWidth = 72;
+        const segmentTwoWidth = chartWidth - segmentOneWidth - gapWidth;
+        const breakStart = chartLeft + segmentOneWidth;
+        const breakCenter = breakStart + gapWidth / 2;
+        const firstDomainMax = 700000;
+        const secondDomainMin = 7500000;
+        const secondDomainMax = 8200000;
+
+        const scaleBroken = (value) => {
+          if (value <= firstDomainMax) {
+            return chartLeft + (value / firstDomainMax) * segmentOneWidth;
+          }
+          return (
+            chartLeft +
+            segmentOneWidth +
+            gapWidth +
+            ((value - secondDomainMin) / (secondDomainMax - secondDomainMin)) * segmentTwoWidth
+          );
+        };
+
+        DATA.tiers.forEach((tier, index) => {
+          const rowY = chartTop + rowGap * index;
+          parent.appendChild(
+            svgEl("line", {
+              x1: chartLeft,
+              y1: rowY,
+              x2: chartLeft + segmentOneWidth,
+              y2: rowY,
+              stroke: "#d7e0e8",
+              "stroke-width": "1",
+            })
+          );
+          parent.appendChild(
+            svgEl("line", {
+              x1: chartLeft + segmentOneWidth + gapWidth,
+              y1: rowY,
+              x2: chartLeft + segmentOneWidth + gapWidth + segmentTwoWidth,
+              y2: rowY,
+              stroke: "#d7e0e8",
+              "stroke-width": "1",
+            })
+          );
+          addText(parent, x + 28, rowY + 5, "tick-label-strong", formatCountLong(tier), {
+            "text-anchor": "start",
+          });
+        });
+
+        addText(parent, x + 28, chartTop - 24, "axis-label", "Student tier");
+        addText(parent, chartLeft, chartTop - 24, "axis-label", "Annual amount (OMR)");
+
+        const leftTicks = [0, 250000, 500000, 700000];
+        leftTicks.forEach((tick) => {
+          const xPos = scaleBroken(tick);
+          parent.appendChild(
+            svgEl("line", {
+              x1: xPos,
+              y1: chartTop + chartHeight + 8,
+              x2: xPos,
+              y2: chartTop + chartHeight + 18,
+              stroke: "#9eb1c2",
+              "stroke-width": "1.4",
+            })
+          );
+          addText(parent, xPos, chartTop + chartHeight + 38, "tick-label", formatCompactCurrency(tick), {
+            "text-anchor": "middle",
+          });
+        });
+
+        [7500000, 8000000].forEach((tick) => {
+          const xPos = scaleBroken(tick);
+          parent.appendChild(
+            svgEl("line", {
+              x1: xPos,
+              y1: chartTop + chartHeight + 8,
+              x2: xPos,
+              y2: chartTop + chartHeight + 18,
+              stroke: "#9eb1c2",
+              "stroke-width": "1.4",
+            })
+          );
+          addText(parent, xPos, chartTop + chartHeight + 38, "tick-label", formatCompactCurrency(tick), {
+            "text-anchor": "middle",
+          });
+        });
+
+        const breakPathTop = `M ${breakCenter - 14} ${chartTop - 10} q 7 10 14 0 t 14 0`;
+        const breakPathBottom = `M ${breakCenter - 14} ${chartTop + chartHeight + 10} q 7 10 14 0 t 14 0`;
+        parent.appendChild(
+          svgEl("path", {
+            d: breakPathTop,
+            fill: "none",
+            stroke: "#9eb1c2",
+            "stroke-width": "2",
+            "stroke-linecap": "round",
+          })
+        );
+        parent.appendChild(
+          svgEl("path", {
+            d: breakPathBottom,
+            fill: "none",
+            stroke: "#9eb1c2",
+            "stroke-width": "2",
+            "stroke-linecap": "round",
+          })
+        );
+        addText(parent, breakCenter, chartTop + chartHeight + 60, "annotation-soft", "axis break", {
+          "text-anchor": "middle",
+        });
+
+        const withScenario = DATA.scenarios[0];
+        const withoutScenario = DATA.scenarios[1];
+
+        DATA.tiers.forEach((tier, index) => {
+          const rowY = chartTop + rowGap * index;
+          const withoutValue = withoutScenario.annualTotals[index];
+          const withValue = withScenario.annualTotals[index];
+          const withoutX = scaleBroken(withoutValue);
+          const withX = scaleBroken(withValue);
+
+          if (withValue !== withoutValue) {
+            parent.appendChild(
+              svgEl("line", {
+                x1: withoutX,
+                y1: rowY,
+                x2: withX,
+                y2: rowY,
+                stroke: "#d7b18f",
+                "stroke-width": "6",
+                "stroke-linecap": "round",
+              })
+            );
+            parent.appendChild(
+              svgEl("rect", {
+                x: (withX + withoutX) / 2 - 34,
+                y: rowY - 28,
+                width: 68,
+                height: 22,
+                rx: 11,
+                fill: "#fff6ef",
+                stroke: "#efcfb7",
+                "stroke-width": "1",
+              })
+            );
+            addText(parent, (withX + withoutX) / 2, rowY - 13, "annotation-soft", `+${(withValue - withoutValue) / 1000}k`, {
+              "text-anchor": "middle",
+            });
+          } else {
+            parent.appendChild(
+              svgEl("circle", {
+                cx: withX,
+                cy: rowY,
+                r: "12",
+                fill: "#f8f6f2",
+                stroke: "#cd8b3d",
+                "stroke-width": "3",
+              })
+            );
+            addText(parent, withX + 18, rowY - 10, "annotation", "same total");
+          }
+
+          parent.appendChild(
+            svgEl("circle", {
+              cx: withoutX,
+              cy: rowY,
+              r: "8.5",
+              fill: "#0d8a7d",
+              stroke: "#ffffff",
+              "stroke-width": "3",
+            })
+          );
+          parent.appendChild(
+            svgEl("circle", {
+              cx: withX,
+              cy: rowY,
+              r: "8.5",
+              fill: "#17324d",
+              stroke: "#ffffff",
+              "stroke-width": "3",
+            })
+          );
+        });
+
+        parent.appendChild(
+          svgEl("rect", {
+            x: x + 28,
+            y: y + height - 52,
+            width: 18,
+            height: 18,
+            rx: 9,
+            fill: "#17324d",
+          })
+        );
+        addText(parent, x + 54, y + height - 38, "annotation", withScenario.label);
+
+        parent.appendChild(
+          svgEl("rect", {
+            x: x + 286,
+            y: y + height - 52,
+            width: 18,
+            height: 18,
+            rx: 9,
+            fill: "#0d8a7d",
+          })
+        );
+        addText(parent, x + 312, y + height - 38, "annotation", withoutScenario.label);
+      }
+
+      function drawTable(parent, x, y, width, height) {
+        drawCard(parent, x, y, width, height);
+        addText(parent, x + 28, y + 44, "panel-title", "Exact values from the source tables");
+        addText(
+          parent,
+          x + 28,
+          y + 70,
+          "panel-copy",
+          "The charts tell the story; this matrix preserves every source number for quick lookup and print review."
+        );
+
+        const labelColumnWidth = 232;
+        const top = y + 92;
+        const headerHeight = 42;
+        const rowHeight = 36;
+        const totalRows = 4;
+        const innerWidth = width - 56;
+        const dataWidth = innerWidth - labelColumnWidth;
+        const columnWidth = dataWidth / DATA.tiers.length;
+        const left = x + 28;
+
+        parent.appendChild(
+          svgEl("rect", {
+            x: left,
+            y: top,
+            width: innerWidth,
+            height: headerHeight + totalRows * rowHeight,
+            rx: 24,
+            fill: "#fffdfa",
+            stroke: "#d9e3ea",
+            "stroke-width": "1",
+          })
+        );
+
+        parent.appendChild(
+          svgEl("rect", {
+            x: left,
+            y: top,
+            width: innerWidth,
+            height: headerHeight,
+            rx: 24,
+            fill: "#eef3f8",
+          })
+        );
+        parent.appendChild(
+          svgEl("rect", {
+            x: left,
+            y: top + headerHeight - 24,
+            width: innerWidth,
+            height: 24,
+            fill: "#eef3f8",
+          })
+        );
+
+        addText(parent, left + 18, top + 31, "table-label", "# of students");
+        parent.appendChild(
+          svgEl("rect", {
+            x: left,
+            y: top + headerHeight,
+            width: innerWidth,
+            height: rowHeight * 2,
+            fill: "#f6f9fc",
+          })
+        );
+        parent.appendChild(
+          svgEl("rect", {
+            x: left,
+            y: top + headerHeight + rowHeight * 2,
+            width: innerWidth,
+            height: rowHeight * 2,
+            fill: "#f3fbf8",
+          })
+        );
+        DATA.tiers.forEach((tier, index) => {
+          const columnX = left + labelColumnWidth + index * columnWidth;
+          parent.appendChild(
+            svgEl("line", {
+              x1: columnX,
+              y1: top,
+              x2: columnX,
+              y2: top + headerHeight + totalRows * rowHeight,
+              stroke: "#d9e3ea",
+              "stroke-width": "1",
+            })
+          );
+          addText(parent, columnX + columnWidth / 2, top + 31, "table-value", formatCountLong(tier), {
+            "text-anchor": "middle",
+          });
+        });
+
+        [1, 2, 3, 4].forEach((index) => {
+          const yPos = top + headerHeight + index * rowHeight;
+          parent.appendChild(
+            svgEl("line", {
+              x1: left,
+              y1: yPos,
+              x2: left + innerWidth,
+              y2: yPos,
+              stroke: "#d9e3ea",
+              "stroke-width": "1",
+            })
+          );
+        });
+
+        const rowDefinitions = [
+          {
+            yOffset: 0,
+            label: "With printing | Per student",
+            values: DATA.scenarios[0].unitCosts.map(formatUnit),
+          },
+          {
+            yOffset: 1,
+            label: "With printing | Annual cost",
+            values: DATA.scenarios[0].annualTotals.map(formatCurrencyExact),
+          },
+          {
+            yOffset: 2,
+            label: "Without printing | Per student",
+            values: DATA.scenarios[1].unitCosts.map(formatUnit),
+          },
+          {
+            yOffset: 3,
+            label: "Without printing | Revenue",
+            values: DATA.scenarios[1].annualTotals.map(formatCurrencyExact),
+          },
+        ];
+
+        rowDefinitions.forEach((row) => {
+          const rowCenterY = top + headerHeight + rowHeight * (row.yOffset + 0.66);
+          addText(parent, left + 18, rowCenterY, "table-label", row.label);
+          row.values.forEach((value, index) => {
+            const columnX = left + labelColumnWidth + index * columnWidth;
+            addText(parent, columnX + columnWidth / 2, rowCenterY, "table-value", value, {
+              "text-anchor": "middle",
+            });
+          });
+        });
+
+        addText(
+          parent,
+          left + 18,
+          y + height - 18,
+          "footer-note",
+          "Charts use OMR shorthand. The source screenshots use the Arabic currency mark ر.ع. for Rial Omani."
+        );
+      }
+
+      function drawMethodCard(parent, x, y, width, height) {
+        drawCard(parent, x, y, width, height);
+        addText(parent, x + 28, y + 44, "method-title", "Why this poster format works");
+
+        const notes = [
+          "Line charts are better for the unit-cost story because the main message is trend, not zero-based magnitude.",
+          "The broken axis keeps the 8.0M outlier visible without crushing the 150k to 625k tiers.",
+          "Direct labels and the matrix keep the poster readable after export, even with no hover or interactivity.",
+        ];
+
+        notes.forEach((note, index) => {
+          const rowY = y + 84 + index * 62;
+          parent.appendChild(
+            svgEl("circle", {
+              cx: x + 40,
+              cy: rowY - 7,
+              r: "15",
+              fill: "#fff3ea",
+              stroke: "#f0c8ae",
+              "stroke-width": "1",
+            })
+          );
+          addText(parent, x + 40, rowY - 1, "method-index", `${index + 1}`, {
+            "text-anchor": "middle",
+          });
+          addMultilineText(parent, x + 68, rowY - 8, "method-copy", splitNote(note, 42), 21);
+        });
+
+        addMultilineText(
+          parent,
+          x + 28,
+          y + height - 52,
+          "footer-note",
+          [
+            "Assumption used for this poster: the last tier in the screenshot is 400,000 students, exactly as shown.",
+            "If you want, we can now produce a second SVG with Arabic labels, ministry branding, or presentation dimensions.",
+          ],
+          18
+        );
+      }
+
+      function splitNote(text, maxChars) {
+        const words = text.split(" ");
+        const lines = [];
+        let current = "";
+        words.forEach((word) => {
+          const test = current ? `${current} ${word}` : word;
+          if (test.length > maxChars && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = test;
+          }
+        });
+        if (current) {
+          lines.push(current);
+        }
+        return lines;
+      }
+
+      function renderPoster() {
+        POSTER.innerHTML = "";
+        POSTER.appendChild(svgEl("title", { id: "poster-title" }, "Oman pricing comparison poster"));
+        POSTER.appendChild(
+          svgEl(
+            "desc",
+            { id: "poster-desc" },
+            "A static poster comparing with-printing-and-hosting and without-printing-and-hosting pricing models across five student tiers using a trend chart, a broken-axis annual total comparison chart, and an exact values table."
+          )
+        );
+        POSTER.appendChild(createDefs());
+
+        POSTER.appendChild(
+          svgEl("rect", {
+            x: "20",
+            y: "20",
+            width: "1560",
+            height: "1180",
+            rx: "40",
+            fill: "url(#posterGradient)",
+            stroke: "#d7e1e8",
+            "stroke-width": "1",
+            filter: "url(#softShadow)",
+          })
+        );
+
+        POSTER.appendChild(
+          svgEl("circle", {
+            cx: "260",
+            cy: "160",
+            r: "220",
+            fill: "url(#haloOne)",
+          })
+        );
+        POSTER.appendChild(
+          svgEl("circle", {
+            cx: "1330",
+            cy: "210",
+            r: "240",
+            fill: "url(#haloTwo)",
+          })
+        );
+        POSTER.appendChild(
+          svgEl("rect", {
+            x: "44",
+            y: "44",
+            width: "1512",
+            height: "1132",
+            rx: "32",
+            fill: "url(#gridPattern)",
+            opacity: "0.38",
+          })
+        );
+
+        drawHeader(POSTER);
+        drawUnitCostChart(POSTER, 80, 436, 700, 336);
+        drawAnnualComparisonChart(POSTER, 820, 436, 700, 336);
+        drawTable(POSTER, 80, 804, 980, 334);
+        drawMethodCard(POSTER, 1092, 804, 428, 334);
+      }
+
+      function downloadSvg() {
+        const clone = POSTER.cloneNode(true);
+        clone.setAttribute("xmlns", SVG_NS);
+        clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+        const source = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+        const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "oman-pricing-comparison-poster.svg";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      renderPoster();
+      document.getElementById("download-svg").addEventListener("click", downloadSvg);
+    </script>
+  </body>
+</html>
